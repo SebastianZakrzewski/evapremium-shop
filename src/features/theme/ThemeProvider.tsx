@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react"
 import { ThemeProvider as NextThemesProvider } from "next-themes"
-import { THEME_STORAGE_KEY } from "./themeInitScript"
+import { DEFAULT_THEME, THEME_STORAGE_KEY } from "./themeInitScript"
 
 type ThemeProviderProps = {
   children: ReactNode
@@ -11,7 +11,7 @@ type ThemeProviderProps = {
 export const ThemeProvider = ({ children }: ThemeProviderProps) => (
   <NextThemesProvider
     attribute="class"
-    defaultTheme="system"
+    defaultTheme={DEFAULT_THEME}
     enableSystem
     enableColorScheme
     disableTransitionOnChange

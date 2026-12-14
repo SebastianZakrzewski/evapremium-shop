@@ -1,4 +1,5 @@
 import type { ReactNode } from "react"
+import { SectionKicker } from "@/components/ui/section-kicker"
 import { cn } from "@/lib/utils"
 
 type ShopSectionHeadingProps = {
@@ -16,14 +17,12 @@ export default function ShopSectionHeading({
 }: ShopSectionHeadingProps) {
   return (
     <div className={cn("text-center", className)}>
-      {kicker ? (
-        <p className="text-[11px] uppercase tracking-[0.28em] text-red-600">{kicker}</p>
-      ) : null}
+      {kicker ? <SectionKicker>{kicker}</SectionKicker> : null}
       <h2 className="mt-3 text-3xl font-medium leading-tight tracking-tight text-neutral-950 md:text-4xl">
         {title}
       </h2>
       {description ? (
-        <p className="mx-auto mt-3 max-w-xl text-sm font-normal leading-relaxed text-neutral-600 md:text-base">
+        <p className="type-lead mx-auto mt-3 max-w-xl">
           {description}
         </p>
       ) : null}

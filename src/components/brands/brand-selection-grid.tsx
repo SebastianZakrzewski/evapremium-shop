@@ -9,6 +9,7 @@ import { Search, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useBrands } from "@/features/brands/hooks/useBrands";
 import { brandNameToNavigationSlug } from "@/shared/brands/brandParam";
+import { SectionKicker } from "@/components/ui/section-kicker";
 
 function brandCountLabel(count: number) {
   if (count === 1) return "1 marka";
@@ -85,7 +86,7 @@ export default function BrandSelectionGrid() {
 
         <div className="mt-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
-            <p className="text-[11px] uppercase tracking-[0.28em] text-red-500">Kolekcja</p>
+            <SectionKicker>Kolekcja</SectionKicker>
             <h1 className="mt-3 text-3xl font-medium leading-tight tracking-tight text-white md:text-4xl">
               Dywaniki samochodowe
             </h1>
@@ -152,7 +153,7 @@ export default function BrandSelectionGrid() {
               <div className="mt-8 flex justify-center">
                 <button
                   type="button"
-                  className="rounded-full bg-white px-5 py-2.5 text-sm font-medium text-black"
+                  className="rounded-full bg-surface-chip px-5 py-2.5 text-sm font-medium text-on-surface"
                   onClick={() => setShowAllBrands(true)}
                 >
                   Pokaż wszystkie marki

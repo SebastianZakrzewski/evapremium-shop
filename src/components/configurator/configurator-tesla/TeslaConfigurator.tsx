@@ -65,7 +65,7 @@ import {
   DEFAULT_MAT_IMAGE,
   resolvePerColorMatImage,
 } from "./preview/resolvePinnedMatImage"
-import { TESLA_LAYOUT } from "./tokens"
+import { TESLA_LAYOUT, teslaMobilePinnedReserveHeight } from "./tokens"
 import { TeslaRoundPicker } from "./ui/TeslaRoundPicker"
 import { TeslaSection } from "./ui/TeslaSection"
 import { TeslaPriceSheet } from "./ui/TeslaPriceSheet"
@@ -761,7 +761,7 @@ export default function TeslaConfigurator() {
   const carSummary = vehicleReady && !showCarForm ? (
     <div
       id="configurator-car-summary"
-      className="flex items-center justify-between gap-3 border-b"
+      className="relative z-10 flex items-center justify-between gap-3 border-b max-lg:mt-1"
       style={{
         padding: `8px 0`,
         borderColor: TESLA_LAYOUT.border,
@@ -790,8 +790,11 @@ export default function TeslaConfigurator() {
         <div className="bg-white lg:flex lg:h-svh lg:items-center lg:bg-[#f5f5f5]">
           <div
             data-preview-mode={showMat ? "mat" : "car"}
-            className="w-full max-lg:fixed max-lg:inset-x-0 max-lg:z-20 max-lg:bg-white max-lg:[transform:translateY(calc(-1*var(--configurator-header-shift,0px)))] max-lg:transition-transform max-lg:duration-[220ms] max-lg:ease-out motion-reduce:transition-none"
-            style={{ top: "var(--configurator-header-offset, 0px)" }}
+            className="w-full max-lg:fixed max-lg:inset-x-0 max-lg:z-20 max-lg:overflow-hidden max-lg:bg-white max-lg:[transform:translateY(calc(-1*var(--configurator-header-shift,0px)))] max-lg:transition-transform max-lg:duration-[220ms] max-lg:ease-out motion-reduce:transition-none dark:max-lg:[--tesla-pinned-top-inset:1rem]"
+            style={{
+              top: "var(--configurator-header-offset, 0px)",
+              height: teslaMobilePinnedReserveHeight,
+            }}
           >
             <TeslaPinnedGallery
               slides={showMat ? matSlides : carSlides}
@@ -800,8 +803,8 @@ export default function TeslaConfigurator() {
             />
           </div>
           <div
-            className="lg:hidden"
-            style={{ height: TESLA_LAYOUT.imageAspectHeight }}
+            className="lg:hidden dark:[--tesla-pinned-top-inset:1rem]"
+            style={{ height: teslaMobilePinnedReserveHeight }}
             aria-hidden
           />
         </div>

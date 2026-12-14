@@ -101,11 +101,11 @@ describe("ProductVideoCarouselSection", () => {
     })
     expect(heading).toHaveTextContent("Premium w akcji")
     expect(heading.querySelector(".text-red-500")).toBeNull()
-    expect(heading).toHaveClass("text-white")
+    expect(heading).toHaveClass("text-neutral-950")
 
     const kicker = screen.getByText("Wideo")
     expect(kicker.tagName).toBe("P")
-    expect(kicker).toHaveClass("text-red-500")
+    expect(kicker).toHaveClass("type-kicker-accent")
     expect(kicker.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 

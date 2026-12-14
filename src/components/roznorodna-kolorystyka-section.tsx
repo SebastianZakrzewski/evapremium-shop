@@ -59,7 +59,7 @@ export default function RoznorodnaKolorystykaSection() {
   }, []);
 
   return (
-    <section id="roznorodna-kolorystyka-section" className="py-7 md:py-9 bg-[#FFFFFF] relative overflow-hidden">
+    <section id="roznorodna-kolorystyka-section" className="py-7 md:py-9 bg-shop relative overflow-hidden">
       {/* Gradient line top */}
       <div className="container mx-auto px-4 relative z-10">
         {/* Header */}

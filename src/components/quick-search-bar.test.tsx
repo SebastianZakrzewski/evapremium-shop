@@ -24,4 +24,13 @@ describe("QuickSearchBar glow", () => {
     expect(glow).toHaveAttribute("aria-hidden", "true")
     expect(screen.getByRole("region", { name: /Wyszukiwarka dywaników/ })).toHaveClass("pb-14")
   })
+
+  it("shows high-contrast Marka and Model labels above the selects", () => {
+    render(<QuickSearchBar />)
+
+    expect(screen.getByText("Marka")).toHaveClass("type-overline-label-emphasis")
+    expect(screen.getByText("Model")).toHaveClass("type-overline-label-emphasis")
+    expect(screen.getByLabelText("Wybierz markę samochodu")).toBeInTheDocument()
+    expect(screen.getByLabelText("Wybierz model samochodu")).toBeInTheDocument()
+  })
 })

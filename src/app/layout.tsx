@@ -2,7 +2,6 @@ import "./globals.css";
 import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
 import { ShopChrome } from "@/components/layout/ShopChrome";
-import { FontsReady } from "@/components/layout/FontsReady";
 import { EvaChatWidget } from "@/features/eva-chat-widget";
 import Script from "next/script";
 import { SessionProvider } from "@/lib/contexts/session-context";
@@ -15,9 +14,9 @@ import { ThemeProvider, themeInitScript } from "@/features/theme";
 const montserrat = Montserrat({
   variable: "--font-montserrat",
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "700"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
-  preload: false,
+  adjustFontFallback: true,
 });
 
 export const metadata: Metadata = {
@@ -143,7 +142,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="pl" suppressHydrationWarning>
+    <html lang="pl" className={montserrat.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <style
@@ -226,9 +225,8 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${montserrat.variable} bg-[#FFFFFF] min-h-screen`}>
+      <body className={`${montserrat.className} min-h-screen bg-background font-sans antialiased`}>
         <ThemeProvider>
-          <FontsReady />
           <QueryProvider>
             <SessionProvider>
               <TrackingProvider>

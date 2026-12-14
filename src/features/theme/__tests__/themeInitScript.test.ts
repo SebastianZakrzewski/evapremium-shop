@@ -31,8 +31,9 @@ const readBlock = (css: string, marker: string): Record<string, string> => {
 }
 
 describe("themeInitScript", () => {
-  it("follows the system and a saved choice without touching analytics", () => {
+  it("defaults to dark, respects system when chosen, and ignores analytics", () => {
     expect(themeInitScript).toContain('localStorage.getItem("theme")')
+    expect(themeInitScript).toContain('||"dark"')
     expect(themeInitScript).toContain("prefers-color-scheme: dark")
     expect(themeInitScript).toContain('classList.add(dark?"dark":"light")')
     expect(themeInitScript).not.toContain("dataLayer")

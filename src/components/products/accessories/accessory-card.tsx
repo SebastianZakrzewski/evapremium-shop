@@ -75,7 +75,7 @@ const AccessoryCard = ({ accessory, onAddToCart, onView }: AccessoryCardProps) =
 
           <div className="mt-auto flex items-center justify-between gap-2 border-t border-neutral-200 py-2 sm:gap-3 sm:py-3">
             <div className="flex min-w-0 flex-col">
-              <span className="text-[10px] text-neutral-500 sm:text-xs">Cena</span>
+              <span className="type-price-caption text-neutral-500">Cena</span>
               <span className="text-sm font-bold leading-tight text-neutral-950 sm:text-xl">
                 {formatPriceCurrency(accessory.price)}
               </span>

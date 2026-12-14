@@ -167,7 +167,11 @@ export const TeslaPinnedGallery = ({
   }
 
   return (
-    <div className="bg-white dark:px-4 dark:pt-4" data-pinned-src={shownSrc ?? ""} data-target-src={active?.src ?? ""}>
+    <div
+      className="bg-white max-lg:dark:px-4 max-lg:dark:pt-4 lg:dark:px-4 lg:dark:pt-4"
+      data-pinned-src={shownSrc ?? ""}
+      data-target-src={active?.src ?? ""}
+    >
       <div
         className="relative w-full overflow-hidden max-lg:h-[236px] lg:aspect-[390/236] dark:rounded-2xl"
         style={{

@@ -10,6 +10,10 @@ import {
   buildVehicleDisplayLabels,
   formatVehicleCardTitle,
 } from "@/shared/vehicle/displayLabels";
+import {
+  MODEL_PRODUCT_CARD_QUALITY,
+  MODEL_PRODUCT_CARD_SIZES_CONTAIN,
+} from "@/shared/images/modelProductPhoto";
 
 interface ProductDisplayItem {
   id: string;
@@ -65,7 +69,8 @@ function ProductCardV2({ product }: ProductCardV2Props) {
                 fill
                 loading="lazy"
                 className="object-contain transition-transform duration-500 group-hover:scale-110"
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                sizes={MODEL_PRODUCT_CARD_SIZES_CONTAIN}
+                quality={MODEL_PRODUCT_CARD_QUALITY}
               />
             </div>
           ) : (

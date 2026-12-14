@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { X } from "lucide-react";
 import AccessoryCard from "./accessory-card";
 import AccessoryDetailsSheet from "./accessory-details-sheet";
+import { SectionKicker } from "@/components/ui/section-kicker";
 import { formatPriceCurrency } from "@/lib/utils/formatPrice";
 import { isShopAccessory, MAT_FINISH_CATEGORY_SLUG } from "@/features/car-configurator/domain/matFinishes";
 
@@ -273,7 +274,7 @@ export default function AccessoriesSection() {
 
         <div className="mt-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
-            <p className="text-[11px] uppercase tracking-[0.28em] text-red-500">Kolekcja</p>
+            <SectionKicker>Kolekcja</SectionKicker>
             <h1 className="mt-3 text-3xl font-medium leading-tight tracking-tight text-white md:text-4xl">
               {collectionTitle}
             </h1>

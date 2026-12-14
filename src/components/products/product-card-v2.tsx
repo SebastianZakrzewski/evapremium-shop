@@ -5,6 +5,10 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { formatPriceValue } from "@/lib/utils/formatPrice";
 import { buildConfiguratorEntryUrl } from "@/features/car-configurator/utils/buildConfiguratorEntryUrl";
+import {
+  MODEL_PRODUCT_CARD_QUALITY,
+  MODEL_PRODUCT_CARD_SIZES_CONTAIN,
+} from "@/shared/images/modelProductPhoto";
 
 interface ProductDisplayItem {
   id: string;
@@ -72,7 +76,8 @@ export default function ProductCardV2({ product }: ProductCardV2Props) {
                 fill
                 loading="lazy"
                 className="object-contain transition-transform duration-700 group-hover:scale-105 drop-shadow-2xl"
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                sizes={MODEL_PRODUCT_CARD_SIZES_CONTAIN}
+                quality={MODEL_PRODUCT_CARD_QUALITY}
               />
             </div>
           ) : (

@@ -10,26 +10,23 @@ import { useQuickSearchCatalog } from "@/features/vehicle-catalog/hooks/useQuick
 import { enrichCarContextFromTemplates } from "@/features/vehicle-catalog/utils/enrichCarContextFromTemplates"
 import {
   HERO_PROMO_DESKTOP_HEIGHT,
-  HERO_PROMO_DESKTOP_PNG_1920,
-  HERO_PROMO_DESKTOP_PNG_960,
-  HERO_PROMO_DESKTOP_WEBP_1920,
-  HERO_PROMO_DESKTOP_WEBP_960,
+  HERO_PROMO_DESKTOP_SRC,
   HERO_PROMO_DESKTOP_WIDTH,
   HERO_PROMO_IMAGE_ALT,
   HERO_PROMO_IMAGE_SRC,
   HERO_PROMO_MOBILE_HEIGHT,
-  HERO_PROMO_MOBILE_PNG,
-  HERO_PROMO_MOBILE_WEBP,
+  HERO_PROMO_MOBILE_SRC,
   HERO_PROMO_MOBILE_WIDTH,
 } from "@/features/marketing/lib/heroImage"
 import { cn } from "@/lib/utils"
 import { formatBrandDisplayName } from "@/shared/vehicle/displayLabels"
+import HeroSnowfall from "@/features/marketing/components/HeroSnowfall"
+import { FormOverlineLabel } from "@/components/ui/form-overline-label"
+import { SectionKicker } from "@/components/ui/section-kicker"
 
 const HeroCopy = () => (
   <div className="max-w-xl">
-    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-red-600">
-      Dywaniki EVA
-    </p>
+    <SectionKicker>Świąteczna promocja</SectionKicker>
     <h1 className="mt-4 text-[2.35rem] font-bold leading-[1.02] tracking-tight text-neutral-950 sm:text-5xl lg:text-[3.35rem]">
       Dywaniki
       <br />
@@ -37,7 +34,7 @@ const HeroCopy = () => (
       <br />
       <span className="text-red-600">EVA Premium</span>
     </h1>
-    <p className="mt-5 max-w-md text-sm leading-relaxed text-neutral-600 sm:text-base">
+    <p className="type-lead mt-5 max-w-md">
       Wodoodporne, łatwe w czyszczeniu i precyzyjnie dopasowane do Twojego auta.
     </p>
   </div>
@@ -89,7 +86,7 @@ const HeroVehicleSearch = () => {
   }
 
   const selectClassName =
-    "w-full appearance-none rounded-lg border border-neutral-200 bg-white px-4 py-3 pr-10 text-sm outline-none transition-colors focus-visible:border-red-600 focus-visible:ring-2 focus-visible:ring-red-600/40 disabled:cursor-not-allowed disabled:opacity-60"
+    "w-full appearance-none rounded-lg border border-shop-line bg-shop-surface px-4 py-3 pr-10 text-sm outline-none transition-colors focus-visible:border-red-600 focus-visible:ring-2 focus-visible:ring-red-600/40 disabled:cursor-not-allowed disabled:opacity-60"
 
   return (
     <form
@@ -100,9 +97,7 @@ const HeroVehicleSearch = () => {
     >
       <div className="grid grid-cols-2 gap-3 sm:gap-4">
         <label className="block">
-          <span className="mb-2 block text-[11px] font-medium uppercase tracking-[0.16em] text-neutral-500">
-            Marka
-          </span>
+          <FormOverlineLabel emphasis>Marka</FormOverlineLabel>
           <span className="relative block">
             <select
               value={selectedBrand}
@@ -123,9 +118,7 @@ const HeroVehicleSearch = () => {
         </label>
 
         <label className="block">
-          <span className="mb-2 block text-[11px] font-medium uppercase tracking-[0.16em] text-neutral-500">
-            Model
-          </span>
+          <FormOverlineLabel emphasis>Model</FormOverlineLabel>
           <span className="relative block">
             <select
               value={selectedModelFamilyKey}
@@ -166,38 +159,19 @@ const HeroVehicleSearch = () => {
   )
 }
 
-const desktopWebpSrcSet = `${HERO_PROMO_DESKTOP_WEBP_960} 960w, ${HERO_PROMO_DESKTOP_WEBP_1920} 1920w`
-const desktopPngSrcSet = `${HERO_PROMO_DESKTOP_PNG_960} 960w, ${HERO_PROMO_DESKTOP_PNG_1920} 1920w`
 const desktopSizes = "50vw"
 
 const HeroPromoImage = () => (
   <picture className="block w-full max-md:flex max-md:justify-center">
     <source
       media="(max-width: 767px)"
-      type="image/webp"
-      srcSet={HERO_PROMO_MOBILE_WEBP}
-      width={HERO_PROMO_MOBILE_WIDTH}
-      height={HERO_PROMO_MOBILE_HEIGHT}
-    />
-    <source
-      media="(max-width: 767px)"
-      type="image/png"
-      srcSet={HERO_PROMO_MOBILE_PNG}
+      srcSet={HERO_PROMO_MOBILE_SRC}
       width={HERO_PROMO_MOBILE_WIDTH}
       height={HERO_PROMO_MOBILE_HEIGHT}
     />
     <source
       media="(min-width: 768px)"
-      type="image/webp"
-      srcSet={desktopWebpSrcSet}
-      sizes={desktopSizes}
-      width={HERO_PROMO_DESKTOP_WIDTH}
-      height={HERO_PROMO_DESKTOP_HEIGHT}
-    />
-    <source
-      media="(min-width: 768px)"
-      type="image/png"
-      srcSet={desktopPngSrcSet}
+      srcSet={HERO_PROMO_DESKTOP_SRC}
       sizes={desktopSizes}
       width={HERO_PROMO_DESKTOP_WIDTH}
       height={HERO_PROMO_DESKTOP_HEIGHT}
@@ -211,7 +185,7 @@ const HeroPromoImage = () => (
       decoding="async"
       loading="eager"
       fetchPriority="high"
-      className="block h-auto w-full max-md:max-h-[130svh] max-md:w-auto max-md:max-w-full max-md:object-contain"
+      className="block h-auto w-full object-cover object-right max-md:max-h-[130svh] max-md:w-auto max-md:max-w-full max-md:object-contain md:min-h-full"
     />
   </picture>
 )
@@ -219,11 +193,12 @@ const HeroPromoImage = () => (
 export default function HeroSection() {
   return (
     <section
-      className="bg-[#FFFFFF] text-neutral-950"
+      className="relative overflow-hidden bg-shop text-neutral-950"
       role="region"
       aria-label="Sekcja promocyjna - dywaniki samochodowe"
     >
-      <div className="grid grid-cols-1 md:grid-cols-2 md:items-stretch">
+      <HeroSnowfall />
+      <div className="relative z-[2] grid grid-cols-1 md:grid-cols-2 md:items-stretch">
         <div className="contents md:flex md:flex-col md:justify-center md:py-12 md:pl-[calc(1.5rem+3.8rem)] md:pr-6 lg:pl-[calc(max(2rem,(100vw-80rem)/2+2rem)+4.75rem)] lg:pr-8">
           <div className="order-3 px-5 pb-12 pt-8 md:order-none md:px-0 md:pb-0 md:pt-0">
             <HeroCopy />
@@ -232,7 +207,7 @@ export default function HeroSection() {
             <HeroVehicleSearch />
           </div>
         </div>
-        <div className="order-2 bg-[#FFFFFF] md:order-none md:flex md:items-center">
+        <div className="order-2 bg-shop md:order-none md:flex md:items-center">
           <HeroPromoImage />
         </div>
       </div>

@@ -28,7 +28,12 @@ const pinnedOffset = (): number => {
   const header = Number.parseFloat(
     getComputedStyle(document.documentElement).getPropertyValue("--configurator-header-offset"),
   )
-  return (Number.isFinite(header) ? header : 0) + TESLA_LAYOUT.imageAspectHeight
+  const darkInset =
+    typeof document !== "undefined" &&
+    document.documentElement.classList.contains("dark")
+      ? 16
+      : 0
+  return (Number.isFinite(header) ? header : 0) + TESLA_LAYOUT.imageAspectHeight + darkInset
 }
 
 /** Puts the car summary, and the Zestaw heading under it, at the top of the visible options. */

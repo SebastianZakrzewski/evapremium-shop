@@ -13,6 +13,7 @@ import { Separator } from "./ui/separator";
 import { CarModel } from "../lib/types/car-model";
 import { BrandGridCard } from "./ui/BrandGridCard";
 import { fetchBrands, getFallbackBrands } from "@/lib/api/brands";
+import { SectionKicker } from "@/components/ui/section-kicker";
 import { fetchCarModels } from "@/lib/api/models";
 import { buildConfiguratorEntryUrl } from "@/features/car-configurator/utils/buildConfiguratorEntryUrl";
 import {
@@ -32,7 +33,11 @@ import {
 } from "@/shared/vehicle/displayLabels";
 import { useCarModelsFilters } from "@/features/brands/hooks";
 import { isPinnedModelCard, readModelCardQuery } from "@/features/brands/model/modelCardUrl";
-import { shouldServeModelProductPhotoOriginal } from "@/shared/images/modelProductPhoto";
+import {
+  MODEL_PRODUCT_CARD_QUALITY,
+  MODEL_PRODUCT_CARD_SIZES_COVER,
+  modelProductCardImageUnoptimized,
+} from "@/shared/images/modelProductPhoto";
 import { formatPriceCurrency } from "@/lib/utils/formatPrice";
 import { Car, Loader2, SlidersHorizontal, X, ShoppingCart } from "lucide-react";
 import { Button } from "./ui/button";
@@ -370,7 +375,7 @@ export default function CarModelsSection() {
 
           <div className="mb-8 mt-8 flex flex-col gap-4 md:mb-12 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl text-left">
-              <p className="text-[11px] uppercase tracking-[0.28em] text-red-500">Kolekcja</p>
+              <SectionKicker>Kolekcja</SectionKicker>
               <h1 className="mt-3 text-3xl font-medium leading-tight tracking-tight text-white md:text-4xl">
                 Wybierz markę samochodu
               </h1>
@@ -414,7 +419,7 @@ export default function CarModelsSection() {
               <div className="mt-8 flex justify-center">
                 <button
                   type="button"
-                  className="rounded-full bg-white px-5 py-2.5 text-sm font-medium text-black"
+                  className="rounded-full bg-surface-chip px-5 py-2.5 text-sm font-medium text-on-surface"
                   onClick={() => setShowAllBrands(true)}
                 >
                   Pokaż wszystkie marki
@@ -450,7 +455,7 @@ export default function CarModelsSection() {
 
           <div className="mt-8 flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
             <div className="max-w-2xl">
-              <p className="text-[11px] uppercase tracking-[0.28em] text-red-500">Kolekcja</p>
+              <SectionKicker>Kolekcja</SectionKicker>
               <h1 className="mt-3 text-3xl font-medium leading-tight tracking-tight text-white md:text-4xl">
                 {visibleBrandName || brandParam}
               </h1>
@@ -650,13 +655,12 @@ export default function CarModelsSection() {
                               ? "block h-auto w-full"
                               : `transition-transform duration-500 group-hover:scale-110 ${useBrandPhoto ? 'object-cover object-center' : 'object-cover'}`}
                             style={pinnedCard ? { width: '100%', height: 'auto' } : undefined}
-                            sizes={pinnedCard ? "420px" : "(max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"}
+                            sizes={pinnedCard ? "840px" : MODEL_PRODUCT_CARD_SIZES_COVER}
                             priority={pinnedCard || index < 2}
-                            quality={100}
-                            unoptimized={
-                              shouldServeBrandImageUnoptimized(imageSrc) ||
-                              shouldServeModelProductPhotoOriginal(imageSrc)
-                            }
+                            quality={MODEL_PRODUCT_CARD_QUALITY}
+                            unoptimized={modelProductCardImageUnoptimized(imageSrc, {
+                              brandImageUnoptimized: shouldServeBrandImageUnoptimized(imageSrc),
+                            })}
                           />
                         </div>
 

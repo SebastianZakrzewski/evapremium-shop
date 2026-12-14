@@ -41,7 +41,7 @@ export const CookieConsentBanner = () => {
         aria-modal="true"
         aria-labelledby="cookie-consent-title"
         aria-describedby="cookie-consent-description"
-        className="pointer-events-auto w-full max-w-[720px] rounded-2xl bg-white px-5 py-6 shadow-2xl sm:px-8 sm:py-8 md:px-10 md:py-9"
+        className="surface-light-panel pointer-events-auto w-full max-w-[720px] rounded-2xl bg-white px-5 py-6 shadow-2xl sm:px-8 sm:py-8 md:px-10 md:py-9"
       >
         <h2
           id="cookie-consent-title"

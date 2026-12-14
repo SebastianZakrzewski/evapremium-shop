@@ -173,7 +173,7 @@ export default function ProductGallerySection() {
     <section
       id="product-gallery"
       data-section="product-gallery"
-        className="w-full bg-[#FFFFFF] py-7 md:py-9 relative overflow-hidden"
+        className="w-full bg-shop py-7 md:py-9 relative overflow-hidden"
       role="region"
       aria-label="Galeria produktów - zdjęcia dywaników samochodowych EVA Premium"
     >

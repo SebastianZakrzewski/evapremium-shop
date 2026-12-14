@@ -18,6 +18,11 @@ import { fetchCarModels } from '@/lib/api/models';
 import { apiGet } from '@/lib/api/client';
 import { formatPricePln } from '@/lib/utils/formatPrice';
 import { buildConfiguratorEntryUrl } from "@/features/car-configurator/utils/buildConfiguratorEntryUrl";
+import {
+  MODEL_PRODUCT_CARD_QUALITY,
+  MODEL_PRODUCT_CARD_SIZES_CONTAIN,
+  modelProductCardImageUnoptimized,
+} from "@/shared/images/modelProductPhoto";
 
 interface FilterState {
   bodyTypes: string[];
@@ -555,6 +560,11 @@ export default function ProductSelectionSection({ params }: ProductSelectionSect
                           alt={`${product.brand} ${product.model}`}
                           fill
                           className="object-contain p-4"
+                          sizes={MODEL_PRODUCT_CARD_SIZES_CONTAIN}
+                          quality={MODEL_PRODUCT_CARD_QUALITY}
+                          unoptimized={modelProductCardImageUnoptimized(
+                            product.imageSrc,
+                          )}
                         />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center">

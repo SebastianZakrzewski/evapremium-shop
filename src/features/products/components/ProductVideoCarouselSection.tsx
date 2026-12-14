@@ -166,7 +166,7 @@ const ProductVideoCard = ({
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerUp}
       onKeyDown={handleKeyDown}
-      className="relative w-full aspect-[9/16] rounded-xl overflow-hidden border border-neutral-200 shadow-sm bg-[#FFFFFF] cursor-pointer hover:border-neutral-400 transition-[border-color] duration-300 focus:outline-none focus:ring-2 focus:ring-red-500/50 focus:ring-offset-2 focus:ring-offset-[#FFFFFF]"
+      className="relative w-full aspect-[9/16] rounded-xl overflow-hidden border border-neutral-200 shadow-sm bg-shop-surface cursor-pointer hover:border-neutral-400 transition-[border-color] duration-300 focus:outline-none focus:ring-2 focus:ring-red-500/50 focus:ring-offset-2 focus:ring-offset-[var(--shop-bg)]"
     >
       {shouldLoadMedia && !hasVideoError ? (
         <video
@@ -282,7 +282,7 @@ export default function ProductVideoCarouselSection() {
       ref={sectionRef}
       id="product-videos"
       data-section="product-videos"
-      className="w-full bg-[#FFFFFF] py-7 md:py-9 relative overflow-hidden"
+      className="w-full bg-shop py-7 md:py-9 relative overflow-hidden"
       role="region"
       aria-label="Premium w akcji - krótkie reklamy EVA Premium"
     >

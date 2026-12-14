@@ -44,3 +44,8 @@ export const TESLA_LAYOUT = {
 } as const
 
 export const teslaImageAspectRatio = `${TESLA_LAYOUT.imageAspectWidth} / ${TESLA_LAYOUT.imageAspectHeight}`
+
+/** Matches `max-lg:dark:pt-4` on pinned gallery chrome — reserve the same space below navbar. */
+export const TESLA_PINNED_DARK_TOP_INSET = "1rem"
+
+export const teslaMobilePinnedReserveHeight = `calc(${TESLA_LAYOUT.imageAspectHeight}px + var(--tesla-pinned-top-inset, 0px))`

@@ -7,6 +7,10 @@ import { ShoppingCart, TrendingUp, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { formatPriceCurrency } from "@/lib/utils/formatPrice"
+import {
+  MODEL_PRODUCT_CARD_QUALITY,
+  MODEL_PRODUCT_CARD_SIZES_COVER,
+} from "@/shared/images/modelProductPhoto"
 
 // TODO: Replace with real data from purchase tracking logic once implemented
 interface PopularProduct {
@@ -109,8 +113,8 @@ const ProductCard = ({ product }: { product: PopularProduct }) => (
           alt={`Dywaniki do ${product.brand} ${product.model} - Spersonalizowane dywaniki samochodowe`}
           fill
           className="object-cover transition-transform duration-500 group-hover:scale-110"
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
-          quality={90}
+          sizes={MODEL_PRODUCT_CARD_SIZES_COVER}
+          quality={MODEL_PRODUCT_CARD_QUALITY}
         />
       </div>
 

@@ -157,7 +157,7 @@ export default function InteractiveFeaturesSection() {
   return (
     <section 
       id="interactive-features" 
-      className="py-7 md:py-9 bg-[#FFFFFF] relative overflow-hidden"
+      className="py-7 md:py-9 bg-shop relative overflow-hidden"
     >
       <div className="container mx-auto px-4 relative z-10">
         {/* Header */}
@@ -175,7 +175,7 @@ export default function InteractiveFeaturesSection() {
             <div className="relative group">
               {/* Kontener na zdjęcie */}
               <div className="relative bg-white/5 backdrop-blur-md rounded-3xl p-2 border border-white/10 shadow-2xl shadow-black/50 overflow-hidden group-hover:border-red-500/20 transition-all duration-500">
-                <div className="relative rounded-2xl overflow-hidden bg-[#FFFFFF] flex min-h-[220px] sm:min-h-[280px]">
+                <div className="relative flex min-h-[220px] overflow-hidden rounded-2xl bg-neutral-100 sm:min-h-[280px]">
                   {outgoingFeature && (
                     <Image
                       src={outgoingFeature.image}
@@ -211,14 +211,14 @@ export default function InteractiveFeaturesSection() {
               {/* Opis pod zdjęciem */}
               <div
                 className={cn(
-                  "mt-5 p-4 bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 transition-all duration-150 ease-out",
+                  "mt-5 rounded-2xl border border-shop-line bg-shop-muted p-4 transition-all duration-150 ease-out",
                   isTextVisible ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"
                 )}
               >
-                <h3 className="text-white mb-2">
+                <h3 className="mb-2 text-neutral-950">
                   {displayedTextFeature.title}
                 </h3>
-                <p className="text-sm text-gray-400 leading-relaxed">
+                <p className="type-lead text-sm leading-relaxed">
                   {displayedTextFeature.description}
                 </p>
               </div>
@@ -227,7 +227,7 @@ export default function InteractiveFeaturesSection() {
 
           {/* Lewa strona: Interaktywny dywanik */}
           <div className={`order-1 lg:order-1 transition-all duration-1000 ease-out delay-200 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-10'}`}>
-            <div className="relative w-full aspect-square max-w-[480px] mx-auto rounded-2xl overflow-hidden shadow-2xl shadow-black/50 border border-white/10 bg-[#FFFFFF]">
+            <div className="on-media relative mx-auto aspect-square w-full max-w-[480px] overflow-hidden rounded-2xl border border-white/10 bg-shop-surface shadow-2xl shadow-black/50">
               <Image
                 src="/images/interactive-mat-clean.png"
                 alt="Dywaniki EVA - cechy"
@@ -246,8 +246,8 @@ export default function InteractiveFeaturesSection() {
                     className={cn(
                       "absolute -translate-x-1/2 -translate-y-1/2 px-4 py-2 rounded-full font-bold text-xs sm:text-sm whitespace-nowrap z-20 shadow-xl border-2 transition-colors duration-150 ease-out",
                       isActive
-                        ? "bg-red-600 text-white border-red-500 shadow-[0_0_20px_rgba(220,38,38,0.6)]"
-                        : "bg-white/90 text-black border-transparent hover:bg-white"
+                        ? "border-red-500 bg-red-600 text-white shadow-[0_0_20px_rgba(220,38,38,0.6)]"
+                        : "border-transparent bg-surface-chip text-on-surface hover:bg-surface-chip"
                     )}
                     style={{
                       top: feature.position.top,

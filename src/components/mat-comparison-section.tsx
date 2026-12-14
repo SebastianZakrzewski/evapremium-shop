@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react"
 import { ImageComparisonSlider } from "@/components/ui/image-comparison-slider-horizontal"
 import ShopSectionHeading from "@/components/ui/shop-section-heading"
+import { SectionKicker } from "@/components/ui/section-kicker"
 
 const advantages = [
   {
@@ -43,7 +44,7 @@ export default function MatComparisonSection() {
   return (
     <section
       id="mat-comparison-section"
-      className="py-8 md:py-10 bg-[#FFFFFF] relative overflow-hidden"
+      className="py-8 md:py-10 bg-shop relative overflow-hidden"
       role="region"
       aria-label="Porównanie dywaników EVA z gumowymi"
     >
@@ -93,12 +94,15 @@ export default function MatComparisonSection() {
             }`}
           >
             <div className="grid grid-cols-2 gap-3 mb-3">
-              <p className="text-center text-[11px] font-bold text-red-500 uppercase tracking-[0.16em] pb-2 border-b border-red-500/40">
+              <SectionKicker className="text-center pb-2 border-b border-red-500/40">
                 EVA Premium
-              </p>
-              <p className="text-center text-[11px] font-semibold text-gray-400 uppercase tracking-[0.16em] pb-2 border-b border-white/15">
+              </SectionKicker>
+              <SectionKicker
+                variant="muted"
+                className="text-center pb-2 border-b border-white/15 text-gray-400"
+              >
                 Gumowy
-              </p>
+              </SectionKicker>
             </div>
 
             <div className="space-y-2.5 mb-8">

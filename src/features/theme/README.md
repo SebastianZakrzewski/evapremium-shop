@@ -2,7 +2,7 @@
 
 Sklep używa klasowego dark mode (Tailwind v4 `@custom-variant dark`) i `next-themes`.
 
-Domyślnie motyw podąża za systemem. Wybór użytkownika jest zapisywany w `localStorage` pod kluczem `theme`. Skrypt `themeInitScript` w `<head>` ustawia klasę `dark` albo `light` przed pierwszym malowaniem.
+Domyślnie włączony jest motyw ciemny (`DEFAULT_THEME = "dark"`). Wybór użytkownika jest zapisywany w `localStorage` pod kluczem `theme`. Skrypt `themeInitScript` w `<head>` ustawia klasę `dark` albo `light` przed pierwszym malowaniem. Wartość `system` nadal respektuje preferencje OS.
 
 ```tsx
 import { ThemeProvider, ThemeToggle } from "@/features/theme"
