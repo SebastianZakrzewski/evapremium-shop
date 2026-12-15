@@ -51,6 +51,27 @@ describe("resolveCarGallerySlides", () => {
     expect(result.slides[0]?.src).toBe("/images/cars/bmw-3-sedan.webp")
   })
 
+  it("shows the entry preview from the URL before the API responds", () => {
+    const result = resolveCarGallerySlides({
+      previews: [],
+      brandName: "Tesla",
+      brandLogo: "/modele/tesla.webp",
+      neutralSrc: "/mat.webp",
+      modelSelected: true,
+      pending: true,
+      heldModelSlides: [],
+      entryModelSrc: "/images/cars/model-3.webp",
+    })
+    expect(result.slides).toEqual([
+      {
+        id: "car-entry",
+        src: "/images/cars/model-3.webp",
+        alt: "Tesla – podgląd modelu",
+        group: "car",
+      },
+    ])
+  })
+
   it("drops the held model photo when the model is cleared", () => {
     const result = resolveCarGallerySlides({
       previews: [],

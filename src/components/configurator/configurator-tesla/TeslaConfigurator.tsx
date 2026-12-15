@@ -61,6 +61,8 @@ import { resolveCarGallerySlides, type CarGallerySlide } from "./preview/resolve
 import { preloadPinnedImage, TeslaPinnedGallery, type GallerySlide } from "./preview/TeslaPinnedGallery"
 import { isMarketingConfiguratorImage } from "./preview/isMarketingConfiguratorImage"
 import { shouldShowProductPreview } from "./preview/shouldShowProductPreview"
+import { resolveTeslaModelPreviewQuery } from "./preview/resolveTeslaModelPreviewQuery"
+import { resolveConfiguratorEntryImageSrc } from "@/features/car-configurator/utils/resolveConfiguratorEntryImageSrc"
 import {
   DEFAULT_MAT_IMAGE,
   resolvePerColorMatImage,
@@ -110,15 +112,27 @@ export default function TeslaConfigurator() {
     return normalizeBrandName(brandSlug) || brandSlug
   }, [config.brand, searchParams])
 
+  const brandDirectory = useVehicleCatalog("", "", "")
   const { templates: familyTemplates } = useVehicleCatalog(config.brandKey, config.modelFamilyKey)
   const previewModelKey = useMemo(
     () => previewModelKeyForBody(familyTemplates, config.bodyTypeKey, config.modelKey),
     [config.bodyTypeKey, config.modelKey, familyTemplates],
   )
+  const modelPreviewQuery = useMemo(
+    () =>
+      resolveTeslaModelPreviewQuery({
+        productEntry,
+        config,
+        catalogBrands: brandDirectory.brands,
+        previewModelKey,
+      }),
+    [brandDirectory.brands, config, previewModelKey, productEntry],
+  )
   const { previews: modelPreviews, isLoading: modelPreviewsLoading } = useMatModelPreviews({
-    brandKey: config.brandKey || undefined,
-    modelKey: previewModelKey || undefined,
-    enabled: Boolean(config.brandKey && previewModelKey),
+    brandKey: modelPreviewQuery.brandKey || undefined,
+    modelKey: modelPreviewQuery.modelKey || undefined,
+    bodyTypeKey: modelPreviewQuery.bodyTypeKey,
+    enabled: modelPreviewQuery.enabled,
   })
   const pricingQuery = useResolvedPricing({
     recordKey: config.recordKey || undefined,
@@ -471,13 +485,28 @@ export default function TeslaConfigurator() {
       brandName: config.brand,
       brandLogo: logo && !isMarketingConfiguratorImage(logo) ? logo : null,
       neutralSrc: neutralMatUrl,
-      modelSelected: Boolean(config.modelKey),
+      modelSelected: modelPreviewQuery.modelSelected,
       pending: modelPreviewsLoading,
       heldModelSlides: heldModelSlides.current,
+      entryModelSrc: modelPreviewQuery.entryPreviewSrc,
     })
     heldModelSlides.current = resolved.heldModelSlides
     return resolved.slides
-  }, [bodyMatchedPreviews, brandForImage, config.brand, config.modelKey, modelPreviewsLoading, neutralMatUrl])
+  }, [
+    bodyMatchedPreviews,
+    brandForImage,
+    config.brand,
+    modelPreviewQuery.entryPreviewSrc,
+    modelPreviewQuery.modelSelected,
+    modelPreviewsLoading,
+    neutralMatUrl,
+  ])
+
+  useEffect(() => {
+    const src = modelPreviewQuery.entryPreviewSrc
+    if (!src) return
+    void preloadPinnedImage(src)
+  }, [modelPreviewQuery.entryPreviewSrc])
 
   const matSlides = useMemo(() => {
     const items: GallerySlide[] = []
@@ -737,8 +766,13 @@ export default function TeslaConfigurator() {
     }
   }, [priceOpen, showPriceBar])
 
+  const entryImageSrc = resolveConfiguratorEntryImageSrc(
+    searchParams.get("brand") ?? undefined,
+    searchParams.get("previewImage") ?? undefined,
+  )
+
   if ((brandsLoading && !config.brand) || !hydrated) {
-    return <ConfiguratorLoader />
+    return <ConfiguratorLoader entryImageSrc={entryImageSrc} />
   }
 
   const sticky = (

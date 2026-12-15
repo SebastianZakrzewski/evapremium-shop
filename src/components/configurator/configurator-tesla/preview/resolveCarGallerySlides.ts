@@ -48,6 +48,7 @@ export const resolveCarGallerySlides = ({
   modelSelected,
   pending,
   heldModelSlides,
+  entryModelSrc = null,
 }: {
   previews: readonly CarPreviewInput[]
   brandName: string
@@ -56,6 +57,7 @@ export const resolveCarGallerySlides = ({
   modelSelected: boolean
   pending: boolean
   heldModelSlides: readonly CarGallerySlide[]
+  entryModelSrc?: string | null
 }): { slides: CarGallerySlide[]; heldModelSlides: CarGallerySlide[] } => {
   const modelSlides = modelSlidesFrom(previews)
   if (modelSlides.length > 0) {
@@ -63,8 +65,25 @@ export const resolveCarGallerySlides = ({
   }
 
   const held = heldModelSlides.filter(isModelSlide)
-  if (modelSelected && pending && held.length > 0) {
-    return { slides: [...held], heldModelSlides: [...held] }
+  const entrySlide: CarGallerySlide[] =
+    entryModelSrc?.trim() && modelSelected
+      ? [
+          {
+            id: "car-entry",
+            src: entryModelSrc.trim(),
+            alt: brandName ? `${brandName} – podgląd modelu` : "Podgląd modelu",
+            group: "car",
+          },
+        ]
+      : []
+  const fallbackHeld = held.length > 0 ? held : entrySlide
+
+  if (modelSelected && pending && fallbackHeld.length > 0) {
+    return { slides: [...fallbackHeld], heldModelSlides: [...fallbackHeld] }
+  }
+
+  if (modelSelected && fallbackHeld.length > 0) {
+    return { slides: [...fallbackHeld], heldModelSlides: [...fallbackHeld] }
   }
 
   if (!modelSelected && brandName && brandLogo) {
