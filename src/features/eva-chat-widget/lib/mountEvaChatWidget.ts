@@ -34,7 +34,8 @@ export const mountEvaChatWidget = (doc: Document, origin?: string): (() => void)
   host.className = EVA_WIDGET_HOST_CLASS_NAME
 
   const frame = doc.createElement('iframe')
-  frame.src = buildEvaWidgetFrameSrc(origin, view.widgetPlugin)
+  const shopOrigin = view.location?.origin
+  frame.src = buildEvaWidgetFrameSrc(origin, view.widgetPlugin, shopOrigin)
   frame.title = 'EVA Premium czat'
   frame.className = EVA_WIDGET_FRAME_CLASS_NAME
   host.appendChild(frame)

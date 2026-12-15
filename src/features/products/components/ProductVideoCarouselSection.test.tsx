@@ -37,11 +37,14 @@ vi.mock("swiper/react", () => ({
 vi.mock("swiper/modules", () => ({
   Navigation: {},
   Pagination: {},
+  Autoplay: {},
+  EffectCoverflow: {},
 }))
 
 vi.mock("swiper/css", () => ({}))
 vi.mock("swiper/css/navigation", () => ({}))
 vi.mock("swiper/css/pagination", () => ({}))
+vi.mock("swiper/css/effect-coverflow", () => ({}))
 
 const mockMatchMedia = (matches = false) => {
   Object.defineProperty(window, "matchMedia", {

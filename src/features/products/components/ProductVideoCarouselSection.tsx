@@ -3,80 +3,12 @@
 import React, { useCallback, useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { Play, Pause } from "lucide-react"
-import { Swiper, SwiperSlide } from "swiper/react"
 import type { Swiper as SwiperInstance } from "swiper"
-import { Navigation, Pagination } from "swiper/modules"
-
-import "swiper/css"
-import "swiper/css/navigation"
-import "swiper/css/pagination"
 
 import ShopSectionHeading from "@/components/ui/shop-section-heading"
+import { CardCarousel } from "@/components/ui/card-carousel"
 import { productVideos, type ProductVideo } from "../data/productVideos"
 import { ProductVideoLightbox } from "./ProductVideoLightbox"
-
-const swiperStyles = `
-  .product-videos-swiper {
-    width: 100%;
-    padding-bottom: 40px !important;
-  }
-
-  .product-videos-swiper .swiper-slide {
-    width: 168px;
-  }
-
-  @media (min-width: 768px) {
-    .product-videos-swiper .swiper-slide {
-      width: 200px;
-    }
-  }
-
-  .product-videos-swiper .swiper-pagination-bullet {
-    background: #ef4444;
-    opacity: 0.5;
-  }
-
-  .product-videos-swiper .swiper-pagination-bullet-active {
-    background: #ef4444;
-    opacity: 1;
-  }
-
-  .product-videos-swiper .swiper-button-prev,
-  .product-videos-swiper .swiper-button-next {
-    color: #171717;
-    background: #ffffff;
-    border: 1px solid #d4d4d4;
-    border-radius: 50%;
-    width: 44px;
-    height: 44px;
-    top: 42%;
-  }
-
-  .product-videos-swiper .swiper-button-prev::after,
-  .product-videos-swiper .swiper-button-next::after {
-    font-size: 18px;
-    font-weight: bold;
-  }
-
-  .product-videos-swiper .swiper-button-prev:hover,
-  .product-videos-swiper .swiper-button-next:hover {
-    background: #f5f5f5;
-    color: #171717;
-  }
-
-  .product-videos-swiper .swiper-button-prev:focus-visible,
-  .product-videos-swiper .swiper-button-next:focus-visible {
-    outline: 2px solid rgba(239, 68, 68, 0.5);
-    outline-offset: 2px;
-  }
-
-  @media (max-width: 767px) {
-    .product-videos-swiper .swiper-button-prev,
-    .product-videos-swiper .swiper-button-next {
-      display: none;
-    }
-  }
-`
 
 type VideoCardProps = {
   video: ProductVideo
@@ -166,7 +98,7 @@ const ProductVideoCard = ({
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerUp}
       onKeyDown={handleKeyDown}
-      className="relative w-full aspect-[9/16] rounded-xl overflow-hidden border border-neutral-200 shadow-sm bg-shop-surface cursor-pointer hover:border-neutral-400 transition-[border-color] duration-300 focus:outline-none focus:ring-2 focus:ring-red-500/50 focus:ring-offset-2 focus:ring-offset-[var(--shop-bg)]"
+      className="relative w-full aspect-[9/16] rounded-2xl overflow-hidden border border-neutral-200 shadow-md bg-shop-surface cursor-pointer hover:border-neutral-400 transition-[border-color] duration-300 focus:outline-none focus:ring-2 focus:ring-red-500/50 focus:ring-offset-2 focus:ring-offset-[var(--shop-bg)]"
     >
       {shouldLoadMedia && !hasVideoError ? (
         <video
@@ -199,13 +131,13 @@ const ProductVideoCard = ({
       />
 
       <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center w-12 h-12 rounded-full bg-white border border-neutral-200 text-neutral-950 shadow-sm pointer-events-none min-h-[44px] min-w-[44px]"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center w-14 h-14 rounded-full bg-white border border-neutral-200 text-neutral-950 shadow-md pointer-events-none min-h-[44px] min-w-[44px]"
         aria-hidden="true"
       >
         {isPlaying ? (
-          <Pause className="w-5 h-5" />
+          <Pause className="w-6 h-6" />
         ) : (
-          <Play className="w-5 h-5 ml-0.5" />
+          <Play className="w-6 h-6 ml-0.5" />
         )}
       </div>
     </article>
@@ -282,12 +214,10 @@ export default function ProductVideoCarouselSection() {
       ref={sectionRef}
       id="product-videos"
       data-section="product-videos"
-      className="w-full bg-shop py-7 md:py-9 relative overflow-hidden"
+      className="w-full bg-shop py-8 md:py-12 relative overflow-hidden"
       role="region"
       aria-label="Premium w akcji - krótkie reklamy EVA Premium"
     >
-      <style>{swiperStyles}</style>
-
       <div className="max-w-5xl mx-auto px-4 sm:px-6 relative z-10">
         <ShopSectionHeading
           className={`mb-6 md:mb-8 transition-all duration-1000 ease-out ${
@@ -299,34 +229,28 @@ export default function ProductVideoCarouselSection() {
         />
       </div>
 
-      <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6">
-        <Swiper
-          className="product-videos-swiper"
-          modules={[Navigation, Pagination]}
-          slidesPerView="auto"
-          spaceBetween={16}
-          centeredSlides
+      <div className="relative z-10 w-full max-w-[90rem] mx-auto px-2 sm:px-4 lg:px-6">
+        <CardCarousel
+          slideSize="video"
+          autoplayDelay={0}
           loop={productVideos.length > 2}
-          grabCursor
-          pagination={{ clickable: true }}
-          navigation
+          showPagination
+          showNavigation
+          ariaLabel="Karuzela materiałów reklamowych EVA Premium"
           onSlideChange={handleSlideChange}
           onSwiper={(swiper) => setActiveIndex(swiper.realIndex)}
-          aria-label="Karuzela materiałów reklamowych EVA Premium"
-        >
-          {productVideos.map((video, index) => (
-            <SwiperSlide key={video.id}>
-              <ProductVideoCard
-                video={video}
-                isActive={productVideos[activeIndex]?.id === video.id}
-                shouldLoadMedia={shouldLoadMediaAt(index)}
-                isSectionVisible={isSectionVisible && !isLightboxOpen}
-                prefersReducedMotion={prefersReducedMotion}
-                onExpand={() => handleExpandVideo(index)}
-              />
-            </SwiperSlide>
+          slides={productVideos.map((video, index) => (
+            <ProductVideoCard
+              key={video.id}
+              video={video}
+              isActive={productVideos[activeIndex]?.id === video.id}
+              shouldLoadMedia={shouldLoadMediaAt(index)}
+              isSectionVisible={isSectionVisible && !isLightboxOpen}
+              prefersReducedMotion={prefersReducedMotion}
+              onExpand={() => handleExpandVideo(index)}
+            />
           ))}
-        </Swiper>
+        />
       </div>
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 relative z-10 mt-6 text-center">

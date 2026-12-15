@@ -1,4 +1,9 @@
 import { EVA_MODEL_CARD_URL } from '@/features/brands/model/modelCardUrl'
+import {
+  EVA_CHAT_ICON_URL_PARAM,
+  EVA_CHAT_LAUNCHER_ICON_SRC,
+  resolveEvaChatIconAbsoluteUrl,
+} from './evaChatIcon'
 import { mountModelCardObject, type EvaWidgetObject } from './mountModelCardObject'
 
 export const EVA_WIDGET_ID = 'eva-shop'
@@ -66,7 +71,8 @@ export const buildEvaWidgetScriptSrc = (origin?: string): string => {
 
 export const buildEvaWidgetFrameSrc = (
   origin?: string,
-  config?: EvaWidgetPluginConfig
+  config?: EvaWidgetPluginConfig,
+  shopOrigin?: string,
 ): string => {
   const page = new URL(`${resolveEvaWidgetOrigin(origin)}/`)
   page.searchParams.set('widget', EVA_WIDGET_ID)
@@ -77,8 +83,13 @@ export const buildEvaWidgetFrameSrc = (
     page.searchParams.set('cardUrl', showProduct.cardUrl)
   }
 
+  page.searchParams.set(
+    EVA_CHAT_ICON_URL_PARAM,
+    resolveEvaChatIconAbsoluteUrl(shopOrigin),
+  )
+
   return page.toString()
 }
 
-/** Wyświetlana ikona 160 px. Oryginał 1024 px zostaje w public/eva-chat-icon.png. */
-export const EVA_CHAT_ICON_SRC = '/eva-chat-icon-160.webp?v=1'
+/** Ikona przycisku na stronie sklepu (160 px webp). */
+export const EVA_CHAT_ICON_SRC = EVA_CHAT_LAUNCHER_ICON_SRC

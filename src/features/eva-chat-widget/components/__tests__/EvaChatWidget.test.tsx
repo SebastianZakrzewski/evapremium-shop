@@ -167,7 +167,7 @@ describe('EvaChatWidget', () => {
     expect(document.querySelector('iframe[title="EVA Premium czat"]')).toBeNull()
     expect(screen.getByRole('button', { name: 'Otwórz czat EvaBot' }).querySelector('img')).toHaveAttribute(
       'src',
-      '/eva-chat-icon-160.webp?v=1'
+      '/eva-chat-icon-160.webp?v=2'
     )
 
     const slot = document.querySelector('[data-eva-chat-slot]')
@@ -184,7 +184,11 @@ describe('EvaChatWidget', () => {
 
     expect(document.querySelector('iframe[title="EVA Premium czat"]')).toHaveAttribute(
       'src',
-      buildEvaWidgetFrameSrc(DEFAULT_EVA_WIDGET_ORIGIN, defaultEvaWidgetPlugin())
+      buildEvaWidgetFrameSrc(
+        DEFAULT_EVA_WIDGET_ORIGIN,
+        defaultEvaWidgetPlugin(),
+        window.location.origin,
+      )
     )
     expect(screen.queryByRole('status')).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Zamknij czat EvaBot' })).toHaveAttribute(

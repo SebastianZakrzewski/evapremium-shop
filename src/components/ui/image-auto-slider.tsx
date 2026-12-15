@@ -19,17 +19,23 @@ interface ImageAutoSliderProps {
   speed?: number
   /** Aspect ratio class for each tile, e.g. "aspect-square". Default: fixed 256×256. */
   tileClassName?: string
+  /** `sizes` for next/image — dopasuj do tileClassName przy większych kafelkach. */
+  tileImageSizes?: string
+  /** Odstęp między kafelkami w pasie (Tailwind gap-*). */
+  trackGapClassName?: string
   className?: string
 }
 
 const ImageTile = ({
   image,
   tileSize,
+  tileImageSizes,
   loading,
   onOpen,
 }: {
   image: SliderImage
   tileSize: string
+  tileImageSizes: string
   loading: "eager" | "lazy"
   onOpen: () => void
 }) => (
@@ -53,7 +59,7 @@ const ImageTile = ({
       alt={image.alt}
       fill
       className="object-cover"
-      sizes="(max-width: 768px) 192px, (max-width: 1024px) 256px, 288px"
+      sizes={tileImageSizes}
       quality={75}
       loading={loading}
     />
@@ -68,10 +74,15 @@ const ImageTile = ({
   </button>
 )
 
+const defaultTileImageSizes =
+  "(max-width: 768px) 192px, (max-width: 1024px) 256px, 288px"
+
 export const ImageAutoSlider = ({
   images,
   speed = 150,
   tileClassName,
+  tileImageSizes = defaultTileImageSizes,
+  trackGapClassName = "gap-4",
   className,
 }: ImageAutoSliderProps) => {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
@@ -117,12 +128,13 @@ export const ImageAutoSlider = ({
           data-testid="product-gallery-manual-strip"
           aria-label="Przewiń galerię produktów w poziomie"
         >
-          <div className="flex w-max gap-4 px-4 py-1">
+          <div className={`flex w-max px-4 py-1 ${trackGapClassName}`}>
             {images.map((image, index) => (
               <ImageTile
                 key={`${image.src}-manual-${index}`}
                 image={image}
                 tileSize={tileSize}
+                tileImageSizes={tileImageSizes}
                 loading={index < eagerSlidesCount ? "eager" : "lazy"}
                 onOpen={() => setLightboxIndex(index)}
               />
@@ -147,7 +159,7 @@ export const ImageAutoSlider = ({
         <div
           data-testid="product-gallery-motion-track"
           data-allow-motion="true"
-          className="gallery-slider-track flex w-max gap-4 animate-scroll-right-seamless"
+          className={`gallery-slider-track flex w-max animate-scroll-right-seamless ${trackGapClassName}`}
           style={{
             animationDuration: `${animationDuration}s`,
             WebkitAnimationDuration: `${animationDuration}s`,
@@ -158,6 +170,7 @@ export const ImageAutoSlider = ({
               key={`${image.src}-${index}`}
               image={image}
               tileSize={tileSize}
+              tileImageSizes={tileImageSizes}
               loading={index < eagerSlidesCount ? "eager" : "lazy"}
               onOpen={() => setLightboxIndex(index % images.length)}
             />

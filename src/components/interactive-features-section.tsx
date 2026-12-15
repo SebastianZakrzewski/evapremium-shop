@@ -157,7 +157,7 @@ export default function InteractiveFeaturesSection() {
   return (
     <section 
       id="interactive-features" 
-      className="py-7 md:py-9 bg-shop relative overflow-hidden"
+      className="py-7 md:py-9 lg:py-10 bg-shop relative overflow-hidden"
     >
       <div className="container mx-auto px-4 relative z-10">
         {/* Header */}
@@ -168,14 +168,14 @@ export default function InteractiveFeaturesSection() {
           description="Kliknij na etykiety na zdjęciu, aby dowiedzieć się więcej o rozwiązaniach, które zastosowaliśmy w naszych dywanikach EVA."
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-10 items-start max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-10 lg:gap-10 xl:gap-12 items-start max-w-6xl lg:max-w-7xl mx-auto">
           
           {/* Prawa strona: Zdjęcie szczegółowe + Opis */}
           <div ref={detailsRef} className={`order-2 lg:order-2 transition-all duration-1000 ease-out sticky top-24 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-10'}`}>
             <div className="relative group">
               {/* Kontener na zdjęcie */}
               <div className="relative bg-white/5 backdrop-blur-md rounded-3xl p-2 border border-white/10 shadow-2xl shadow-black/50 overflow-hidden group-hover:border-red-500/20 transition-all duration-500">
-                <div className="relative flex min-h-[220px] overflow-hidden rounded-2xl bg-neutral-100 sm:min-h-[280px]">
+                <div className="relative flex min-h-[220px] overflow-hidden rounded-2xl bg-neutral-100 sm:min-h-[280px] lg:min-h-[320px] xl:min-h-[360px]">
                   {outgoingFeature && (
                     <Image
                       src={outgoingFeature.image}
@@ -186,7 +186,7 @@ export default function InteractiveFeaturesSection() {
                         "absolute inset-0 w-full h-auto transition-opacity duration-200 ease-out",
                         isImageTransitioning ? "opacity-0" : "opacity-100"
                       )}
-                      sizes="(max-width: 768px) 100vw, 50vw"
+                      sizes="(max-width: 1024px) 100vw, 560px"
                     />
                   )}
                   <Image
@@ -198,7 +198,7 @@ export default function InteractiveFeaturesSection() {
                       "relative w-full h-auto transition-opacity duration-200 ease-out",
                       outgoingFeature && !isImageTransitioning ? "opacity-0" : "opacity-100"
                     )}
-                    sizes="(max-width: 768px) 100vw, 50vw"
+                    sizes="(max-width: 1024px) 100vw, 560px"
                   />
                 </div>
                 
@@ -215,7 +215,7 @@ export default function InteractiveFeaturesSection() {
                   isTextVisible ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"
                 )}
               >
-                <h3 className="mb-2 text-neutral-950">
+                <h3 className="mb-2 text-neutral-950 lg:text-lg">
                   {displayedTextFeature.title}
                 </h3>
                 <p className="type-lead text-sm leading-relaxed">
@@ -227,13 +227,13 @@ export default function InteractiveFeaturesSection() {
 
           {/* Lewa strona: Interaktywny dywanik */}
           <div className={`order-1 lg:order-1 transition-all duration-1000 ease-out delay-200 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-10'}`}>
-            <div className="on-media relative mx-auto aspect-square w-full max-w-[480px] overflow-hidden rounded-2xl border border-white/10 bg-shop-surface shadow-2xl shadow-black/50">
+            <div className="on-media relative mx-auto aspect-square w-full max-w-[480px] lg:max-w-[520px] xl:max-w-[600px] overflow-hidden rounded-2xl border border-white/10 bg-shop-surface shadow-2xl shadow-black/50">
               <Image
                 src="/images/interactive-mat-clean.png"
                 alt="Dywaniki EVA - cechy"
                 fill
                 className="object-cover opacity-90"
-                sizes="(max-width: 768px) 100vw, 50vw"
+                sizes="(max-width: 1024px) 100vw, (max-width: 1280px) 520px, 600px"
               />
               
               {/* Interaktywne obszary na etykietach */}

@@ -191,7 +191,7 @@ export default function ProductGallerySection() {
       </div>
 
       {/* Auto-scrolling gallery */}
-      <div className="relative z-10 w-full py-4">
+      <div className="relative z-10 w-full py-4 lg:py-6">
         <ImageAutoSlider
           images={productImages.map((image) => ({
             ...image,
@@ -201,7 +201,9 @@ export default function ProductGallerySection() {
               .replace(/\.(png|jpe?g)$/i, ".webp"),
           }))}
           speed={150}
-          tileClassName="w-36 h-36 md:w-44 md:h-44 lg:w-48 lg:h-48"
+          tileClassName="w-36 h-36 md:w-44 md:h-44 lg:w-60 lg:h-60 xl:w-72 xl:h-72"
+          tileImageSizes="(max-width: 768px) 144px, (max-width: 1024px) 176px, (max-width: 1280px) 240px, 288px"
+          trackGapClassName="gap-4 lg:gap-6"
         />
       </div>
 

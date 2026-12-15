@@ -44,7 +44,7 @@ export default function MatComparisonSection() {
   return (
     <section
       id="mat-comparison-section"
-      className="py-8 md:py-10 bg-shop relative overflow-hidden"
+      className="py-7 md:py-9 lg:py-10 bg-shop relative overflow-hidden"
       role="region"
       aria-label="Porównanie dywaników EVA z gumowymi"
     >
@@ -54,7 +54,7 @@ export default function MatComparisonSection() {
       <div className="container mx-auto px-4 relative z-10">
         {/* Header */}
         <ShopSectionHeading
-          className={`mb-6 transition-all duration-1000 ease-out ${
+          className={`mb-6 md:mb-8 transition-all duration-1000 ease-out ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
           }`}
           kicker="Porównanie"
@@ -62,14 +62,14 @@ export default function MatComparisonSection() {
           description="Przeciągnij suwak i przekonaj się na własne oczy, dlaczego dywaniki EVA to wybór nowej generacji kierowców."
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-center max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-10 lg:gap-10 xl:gap-12 items-center max-w-6xl lg:max-w-7xl mx-auto">
           {/* Slider */}
           <div
             className={`transition-all duration-1000 delay-200 ease-out ${
               isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"
             }`}
           >
-            <div className="rounded-2xl overflow-hidden border border-white/10 shadow-2xl aspect-[4/5] md:aspect-square cursor-ew-resize">
+            <div className="mx-auto w-full max-w-md sm:max-w-lg lg:max-w-none rounded-2xl overflow-hidden border border-white/10 shadow-2xl aspect-[4/5] sm:aspect-square lg:aspect-auto lg:h-[460px] xl:h-[500px] cursor-ew-resize">
               <ImageComparisonSlider
                 leftImage="/images/eva-mat-comparison.webp"
                 rightImage="/images/gumowe-mat-comparison.webp"
@@ -82,7 +82,7 @@ export default function MatComparisonSection() {
               />
             </div>
 
-            <p className="text-center text-gray-600 text-xs mt-3 select-none">
+            <p className="text-center text-gray-600 text-xs lg:text-sm mt-3 select-none">
               ← Przeciągnij suwak, aby porównać →
             </p>
           </div>
@@ -105,10 +105,10 @@ export default function MatComparisonSection() {
               </SectionKicker>
             </div>
 
-            <div className="space-y-2.5 mb-8">
+            <div className="space-y-2.5 lg:space-y-3 mb-8">
               {advantages.map((item, i) => (
-                <div key={i} className="grid grid-cols-2 gap-3 items-stretch">
-                  <div className="flex items-center gap-2.5 min-h-[4.25rem] px-3.5 py-3 rounded-2xl bg-red-600/10 border border-red-500/30">
+                <div key={i} className="grid grid-cols-2 gap-3 lg:gap-4 items-stretch">
+                  <div className="flex items-center gap-2.5 min-h-[4.25rem] lg:min-h-[4.75rem] px-3.5 py-3 lg:px-4 lg:py-3.5 rounded-2xl bg-red-600/10 border border-red-500/30">
                     <span className="flex-shrink-0 h-5 w-5 rounded-full bg-red-600 flex items-center justify-center">
                       <svg
                         className="h-3 w-3 text-white"
@@ -125,12 +125,12 @@ export default function MatComparisonSection() {
                         />
                       </svg>
                     </span>
-                    <span className="text-white text-[13px] sm:text-sm font-medium leading-snug text-balance">
+                    <span className="text-white text-[13px] sm:text-sm lg:text-[15px] font-medium leading-snug text-balance">
                       {item.eva}
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-2.5 min-h-[4.25rem] px-3.5 py-3 rounded-2xl bg-white/[0.04] border border-white/10">
+                  <div className="flex items-center gap-2.5 min-h-[4.25rem] lg:min-h-[4.75rem] px-3.5 py-3 lg:px-4 lg:py-3.5 rounded-2xl bg-white/[0.04] border border-white/10">
                     <span className="flex-shrink-0 h-5 w-5 rounded-full bg-zinc-800 border border-white/10 flex items-center justify-center">
                       <svg
                         className="h-3 w-3 text-gray-300"
@@ -146,7 +146,7 @@ export default function MatComparisonSection() {
                         />
                       </svg>
                     </span>
-                    <span className="text-gray-300 text-[13px] sm:text-sm leading-snug text-balance">
+                    <span className="text-gray-300 text-[13px] sm:text-sm lg:text-[15px] leading-snug text-balance">
                       {item.rubber}
                     </span>
                   </div>

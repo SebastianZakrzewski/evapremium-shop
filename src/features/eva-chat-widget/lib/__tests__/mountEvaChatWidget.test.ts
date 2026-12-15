@@ -1,5 +1,6 @@
 import '@testing-library/jest-dom/vitest'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { EVA_CHAT_ICON_URL_PARAM } from '../evaChatIcon'
 import {
   buildEvaWidgetFrameSrc,
   DEFAULT_EVA_WIDGET_ORIGIN,
@@ -28,6 +29,21 @@ describe('buildEvaWidgetFrameSrc', () => {
     expect(page.searchParams.get('widget')).toBe('eva-shop')
     expect(page.searchParams.get('productId')).toBe(EVA_WIDGET_PRODUCT_ID)
     expect(page.searchParams.get('cardUrl')).toBe(EVA_MODEL_CARD_URL)
+    expect(page.searchParams.get(EVA_CHAT_ICON_URL_PARAM)).toBe(
+      'https://www.evapremium.pl/eva-chat-icon.png?v=2',
+    )
+  })
+
+  it('uses the shop origin for iconUrl when provided', () => {
+    const src = buildEvaWidgetFrameSrc(
+      DEFAULT_EVA_WIDGET_ORIGIN,
+      defaultEvaWidgetPlugin(),
+      'http://127.0.0.1:3010',
+    )
+    const page = new URL(src)
+    expect(page.searchParams.get(EVA_CHAT_ICON_URL_PARAM)).toBe(
+      'http://127.0.0.1:3010/eva-chat-icon.png?v=2',
+    )
   })
 })
 
@@ -47,7 +63,11 @@ describe('mountEvaChatWidget', () => {
     expect(frames).toHaveLength(1)
     expect(frames[0]).toHaveAttribute(
       'src',
-      buildEvaWidgetFrameSrc(DEFAULT_EVA_WIDGET_ORIGIN, defaultEvaWidgetPlugin())
+      buildEvaWidgetFrameSrc(
+        DEFAULT_EVA_WIDGET_ORIGIN,
+        defaultEvaWidgetPlugin(),
+        window.location.origin,
+      ),
     )
     expect(frames[0]).toHaveAttribute('title', 'EVA Premium czat')
   })

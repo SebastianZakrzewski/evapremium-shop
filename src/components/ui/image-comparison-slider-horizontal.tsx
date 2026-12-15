@@ -109,7 +109,7 @@ export const ImageComparisonSlider = React.forwardRef<
 
         {/* Right label */}
         {rightLabel && (
-          <div className="absolute top-4 right-4 z-10 px-3 py-1 rounded-full bg-black/60 backdrop-blur-sm text-white text-sm font-semibold pointer-events-none">
+          <div className="absolute top-4 right-4 z-10 px-3 py-1 lg:px-4 lg:py-1.5 rounded-full bg-black/60 backdrop-blur-sm text-white text-sm lg:text-base font-semibold pointer-events-none">
             {rightLabel}
           </div>
         )}
@@ -133,7 +133,7 @@ export const ImageComparisonSlider = React.forwardRef<
 
           {/* Left label */}
           {leftLabel && (
-            <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-red-600/90 backdrop-blur-sm text-white text-sm font-semibold">
+            <div className="absolute top-4 left-4 px-3 py-1 lg:px-4 lg:py-1.5 rounded-full bg-red-600/90 backdrop-blur-sm text-white text-sm lg:text-base font-semibold">
               {leftLabel}
             </div>
           )}
@@ -148,7 +148,7 @@ export const ImageComparisonSlider = React.forwardRef<
 
           <div
             className={cn(
-              "absolute top-1/2 -translate-y-1/2 -translate-x-1/2 h-12 w-12 flex items-center justify-center rounded-full bg-white/20 text-white shadow-xl backdrop-blur-md border border-white/30",
+              "absolute top-1/2 -translate-y-1/2 -translate-x-1/2 h-12 w-12 lg:h-14 lg:w-14 flex items-center justify-center rounded-full bg-white/20 text-white shadow-xl backdrop-blur-md border border-white/30",
               "transition-all duration-200 ease-in-out",
               "group-hover:scale-110",
               isDragging && "scale-110 shadow-2xl shadow-red-500/40 bg-red-600/40"
@@ -162,8 +162,8 @@ export const ImageComparisonSlider = React.forwardRef<
             tabIndex={0}
           >
             <div className="flex items-center text-white">
-              <ChevronLeft className="h-5 w-5 drop-shadow-md" />
-              <ChevronRight className="h-5 w-5 drop-shadow-md" />
+              <ChevronLeft className="h-5 w-5 lg:h-6 lg:w-6 drop-shadow-md" />
+              <ChevronRight className="h-5 w-5 lg:h-6 lg:w-6 drop-shadow-md" />
             </div>
           </div>
         </div>

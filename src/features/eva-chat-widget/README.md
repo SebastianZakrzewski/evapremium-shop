@@ -18,6 +18,8 @@ Na tym originie działa `/embed.js` (`data-eva-widget="eva-shop"`). `/widget-plu
 
 Nadpisanie originu: `NEXT_PUBLIC_EVA_WIDGET_ORIGIN`.
 
+Ikona w oknie czatu (nagłówek + awatary wiadomości) pochodzi z parametru `iconUrl` w URL iframe — sklep przekazuje absolutny adres `/eva-chat-icon.png` z własnej domeny. Wymaga widgetu z obsługą `iconUrl` (repozytorium agenta).
+
 ## Usage
 
 ```tsx
