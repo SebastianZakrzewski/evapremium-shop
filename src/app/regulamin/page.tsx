@@ -196,7 +196,7 @@ export default function TermsOfServicePage() {
                     <p>Sprzedawca odpowiada za brak zgodności produktu z umową istniejący w chwili dostarczenia i ujawniony w ciągu 2 lat od tego momentu.</p>
                     <p>Zawiadomienia o braku zgodności można dokonać:</p>
                     <ul className="list-disc list-inside text-gray-400 space-y-2 ml-4">
-                      <li>mailowo: reklamacje@evapremium.pl,</li>
+                      <li>mailowo: evapremium.kontakt@gmail.com,</li>
                       <li>pisemnie: ul. Tadeusza Kościuszki 34/1, 81-198 Pogórze, Gdynia.</li>
                     </ul>
                     <p>Reklamacja powinna zawierać jak najwięcej szczegółów (opis niezgodności, datę, dane kontaktowe).</p>
@@ -326,7 +326,7 @@ export default function TermsOfServicePage() {
             <section>
               <h2 className="text-2xl font-semibold text-white mb-4">§13 REKLAMACJE DOTYCZĄCE USŁUG ELEKTRONICZNYCH</h2>
               <div className="text-gray-400 leading-relaxed space-y-4">
-                <p>Reklamacje związane z usługami elektronicznymi można zgłaszać mailowo na adres: reklamacje@evapremium.pl.</p>
+                <p>Reklamacje związane z usługami elektronicznymi można zgłaszać mailowo na adres: evapremium.kontakt@gmail.com.</p>
                 <p>W treści reklamacji należy podać możliwie dokładny opis problemu, datę wystąpienia oraz dane kontaktowe.</p>
                 <p>Sprzedawca rozpatruje reklamację niezwłocznie, nie później niż w ciągu 14 dni od otrzymania zgłoszenia.</p>
                 <p>Odpowiedź przekazywana jest drogą mailową lub w inny wskazany przez Usługobiorcę sposób.</p>
@@ -338,7 +338,7 @@ export default function TermsOfServicePage() {
               <div className="text-gray-400 leading-relaxed space-y-4">
                 <p>Umowy o świadczenie usług elektronicznych o charakterze ciągłym (np. newsletter) mogą zostać wypowiedziane:</p>
                 <ul className="list-disc list-inside text-gray-400 space-y-2 ml-4">
-                  <li>przez Usługobiorcę w dowolnym momencie, ze skutkiem natychmiastowym, poprzez wysłanie wiadomości na adres: reklamacje@evapremium.pl,</li>
+                  <li>przez Usługobiorcę w dowolnym momencie, ze skutkiem natychmiastowym, poprzez wysłanie wiadomości na adres: evapremium.kontakt@gmail.com,</li>
                   <li>przez Usługodawcę w przypadku naruszenia Regulaminu, po wcześniejszym wezwaniu do zaprzestania naruszeń.</li>
                 </ul>
                 <p>Wypowiedzenie skutkuje rozwiązaniem umowy ze skutkiem na przyszłość.</p>
