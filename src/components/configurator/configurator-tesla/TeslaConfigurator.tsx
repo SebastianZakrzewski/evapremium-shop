@@ -785,15 +785,17 @@ export default function TeslaConfigurator() {
   ) : null
 
   return (
-    <div className="bg-white text-[#171a20]" style={{ fontFamily: "var(--font-montserrat), sans-serif" }}>
-      <div className="lg:grid lg:h-svh lg:grid-cols-[minmax(0,1fr)_minmax(22rem,34rem)] lg:overflow-hidden">
-        <div className="bg-white lg:flex lg:h-svh lg:items-center lg:bg-[#f5f5f5]">
+    <div
+      className="bg-white text-[#171a20] dark:bg-[var(--shop-surface)] lg:flex lg:min-h-0 lg:flex-1 lg:flex-col"
+      style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+    >
+      <div className="lg:grid lg:h-full lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,1fr)_minmax(22rem,34rem)] lg:overflow-hidden">
+        <div className="bg-white lg:flex lg:h-full lg:min-h-0 lg:items-center lg:bg-[var(--preview-column-bg)]">
           <div
             data-preview-mode={showMat ? "mat" : "car"}
-            className="w-full max-lg:fixed max-lg:inset-x-0 max-lg:z-20 max-lg:overflow-hidden max-lg:bg-white max-lg:[transform:translateY(calc(-1*var(--configurator-header-shift,0px)))] max-lg:transition-transform max-lg:duration-[220ms] max-lg:ease-out motion-reduce:transition-none dark:max-lg:[--tesla-pinned-top-inset:1rem]"
+            className="w-full max-lg:fixed max-lg:inset-x-0 max-lg:z-20 max-lg:h-[calc(236px+var(--tesla-pinned-top-inset,0px))] max-lg:overflow-hidden max-lg:bg-[var(--preview-well)] max-lg:[transform:translateY(calc(-1*var(--configurator-header-shift,0px)))] max-lg:transition-transform max-lg:duration-[220ms] max-lg:ease-out motion-reduce:transition-none lg:h-auto"
             style={{
               top: "var(--configurator-header-offset, 0px)",
-              height: teslaMobilePinnedReserveHeight,
             }}
           >
             <TeslaPinnedGallery
@@ -803,13 +805,13 @@ export default function TeslaConfigurator() {
             />
           </div>
           <div
-            className="lg:hidden dark:[--tesla-pinned-top-inset:1rem]"
+            className="lg:hidden"
             style={{ height: teslaMobilePinnedReserveHeight }}
             aria-hidden
           />
         </div>
 
-        <div className="lg:flex lg:h-svh lg:min-h-0 lg:flex-col">
+        <div className="lg:flex lg:h-full lg:min-h-0 lg:flex-col">
         <div
           id="configurator-options"
           className="lg:min-h-0 lg:flex-1 lg:overflow-y-auto"

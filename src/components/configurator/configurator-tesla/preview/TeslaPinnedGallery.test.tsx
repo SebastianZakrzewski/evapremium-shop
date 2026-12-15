@@ -7,13 +7,15 @@ vi.mock("next/image", () => ({
   default: ({
     src,
     alt,
+    className,
   }: {
     src: string
     alt?: string
+    className?: string
   }) => (
     // The gallery test stubs next/image. The real component still uses Image.
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={src} alt={alt ?? ""} />
+    <img src={src} alt={alt ?? ""} className={className} />
   ),
   getImageProps: () => ({ props: { src: "/optimized.png" } }),
 }))
@@ -44,15 +46,26 @@ describe("TeslaPinnedGallery", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
   })
 
-  it("rounds the preview well and drops the white fade in dark mode", () => {
+  it("fills the mobile width and hides the white fade in dark mode", () => {
     const { container } = render(
       <TeslaPinnedGallery slides={slides} preferredId="mat-active" resetKey="mat" />,
     )
 
-    const well = container.querySelector("[data-pinned-src]")?.firstElementChild
-    expect(well).toHaveClass("dark:rounded-2xl")
+    const shell = container.querySelector("[data-pinned-src]")
+    const well = shell?.firstElementChild
+    expect(shell).toHaveClass("max-lg:pt-[var(--tesla-pinned-top-inset,0px)]")
+    expect(shell).not.toHaveClass("max-lg:dark:px-4")
+    expect(well).not.toHaveClass("max-lg:dark:rounded-2xl")
     expect(well).toHaveStyle({ backgroundColor: "var(--preview-well)" })
     expect(container.querySelector("[data-preview-fade]")).toHaveClass("dark:hidden")
-    expect(container.querySelector("img")).not.toHaveClass("dark:invert")
+    expect(screen.getByRole("img", { name: "Podgląd dywaników" })).not.toHaveClass(
+      "dark:invert",
+    )
+    expect(screen.getByRole("img", { name: "Podgląd dywaników" })).toHaveClass(
+      "object-contain",
+    )
+    expect(screen.getByRole("img", { name: "Podgląd dywaników" })).not.toHaveClass(
+      "object-cover",
+    )
   })
 })

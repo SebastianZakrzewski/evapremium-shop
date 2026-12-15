@@ -108,8 +108,21 @@ describe("preview frame fitted to the photo", () => {
     expect(frame).toHaveAttribute("data-preview-frame", "fitted")
     expect(frame).toHaveStyle({
       width: "min(100cqw, calc(100cqh * 1600 / 1000))",
+      height: "min(100cqh, calc(100cqw * 1000 / 1600))",
     })
     expect(frame).not.toHaveClass("h-full", "w-full")
     expect(screen.getByAltText("Podgląd")).toHaveClass("object-cover")
+  })
+
+  it("shows the full dynamic mat render on desktop without cropping", () => {
+    render(
+      <ConfiguratorV2PreviewPanel
+        imageSrc="/dywaniki/3d/diamonds/black/test.webp"
+        usesMatPreviewCanvas
+        alt="Dywanik"
+      />,
+    )
+
+    expect(screen.getByAltText("Dywanik")).toHaveClass("object-contain")
   })
 })

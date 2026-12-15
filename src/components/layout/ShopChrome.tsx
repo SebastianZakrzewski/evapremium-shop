@@ -11,7 +11,7 @@ import { persistLandingClickIds } from '@/lib/tracking/attribution/collect'
 const pageOffsetClassName =
   'shop-canvas bg-shop text-neutral-950 pt-16 md:pt-20 lg:pt-24 max-w-full overflow-x-hidden'
 const configuratorFrameClassName =
-  'box-border min-h-svh max-w-full pb-[env(safe-area-inset-bottom)] pt-[var(--configurator-header-offset,4rem)]'
+  'box-border max-w-full min-h-svh pb-[env(safe-area-inset-bottom)] pt-[var(--configurator-header-offset,4rem)] lg:flex lg:h-svh lg:max-h-svh lg:min-h-0 lg:flex-col lg:overflow-hidden lg:overscroll-none'
 
 const isConfiguratorPath = (pathname: string | null) =>
   pathname === '/konfigurator'
@@ -42,6 +42,46 @@ const ShopChromeContent = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     persistLandingClickIds(searchParams.toString())
   }, [searchParams])
+
+  useEffect(() => {
+    if (!configuratorRoute) {
+      return undefined
+    }
+
+    const desktopQuery = window.matchMedia('(min-width: 1024px)')
+    const html = document.documentElement
+    const body = document.body
+    const previousHtmlOverflow = html.style.overflow
+    const previousBodyOverflow = body.style.overflow
+    const previousHtmlOverscroll = html.style.overscrollBehavior
+    const previousBodyOverscroll = body.style.overscrollBehavior
+
+    const applyDesktopScrollLock = () => {
+      if (!desktopQuery.matches) {
+        html.style.overflow = previousHtmlOverflow
+        body.style.overflow = previousBodyOverflow
+        html.style.overscrollBehavior = previousHtmlOverscroll
+        body.style.overscrollBehavior = previousBodyOverscroll
+        return
+      }
+
+      html.style.overflow = 'hidden'
+      body.style.overflow = 'hidden'
+      html.style.overscrollBehavior = 'none'
+      body.style.overscrollBehavior = 'none'
+    }
+
+    applyDesktopScrollLock()
+    desktopQuery.addEventListener('change', applyDesktopScrollLock)
+
+    return () => {
+      desktopQuery.removeEventListener('change', applyDesktopScrollLock)
+      html.style.overflow = previousHtmlOverflow
+      body.style.overflow = previousBodyOverflow
+      html.style.overscrollBehavior = previousHtmlOverscroll
+      body.style.overscrollBehavior = previousBodyOverscroll
+    }
+  }, [configuratorRoute])
 
   useEffect(() => {
     if (!pinnedCard || window.parent === window) {
@@ -109,8 +149,18 @@ const ShopChromeContent = ({ children }: { children: ReactNode }) => {
     <>
       <CookieConsentBanner />
       <Navbar />
-      <div className={configuratorRoute ? configuratorFrameClassName : pageOffsetClassName}>
-        {children}
+      <div
+        className={
+          configuratorRoute ? configuratorFrameClassName : pageOffsetClassName
+        }
+      >
+        {configuratorRoute ? (
+          <div className="flex min-h-0 flex-1 flex-col">
+            {children}
+          </div>
+        ) : (
+          children
+        )}
       </div>
       {!configuratorRoute && <Footer />}
     </>

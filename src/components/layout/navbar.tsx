@@ -50,7 +50,9 @@ export default function Navbar() {
     const read = () => {
       frame = 0
       setScrolled(window.scrollY > 20)
-      if (!onConfigurator || open) {
+      const desktopConfigurator =
+        onConfigurator && window.matchMedia("(min-width: 1024px)").matches
+      if (!onConfigurator || open || desktopConfigurator) {
         if (scrollState.hidden) {
           scrollState = { ...initialHeaderScroll(window.scrollY), hidden: false }
           applyChrome(false)

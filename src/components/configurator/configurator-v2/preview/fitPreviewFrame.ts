@@ -138,10 +138,14 @@ export const previewFrameStyle = (
     }
   }
 
+  const widthExpr = `min(100cqw, calc(100cqh * ${size.width} / ${size.height}))`
+  const heightExpr = `min(100cqh, calc(100cqw * ${size.height} / ${size.width}))`
+
   return {
     aspectRatio: ratio,
-    width: `min(100cqw, calc(100cqh * ${size.width} / ${size.height}))`,
-    height: "auto",
+    width: widthExpr,
+    // Jawna wysokość: samo maxHeight + height:auto przy aspect-ratio obcina dół okna.
+    height: heightExpr,
     maxWidth: "100%",
     maxHeight: "100%",
   }

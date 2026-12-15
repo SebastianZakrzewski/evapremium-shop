@@ -1243,6 +1243,7 @@ html {
   --tesla-page: #ffffff;
   --tesla-selected: #171a20;
   --preview-well: #ffffff;
+  --preview-column-bg: #f5f5f5;
   color-scheme: light;
 }
 
@@ -1269,7 +1270,8 @@ html.dark {
   --tesla-border: #262626;
   --tesla-page: #010102;
   --tesla-selected: #ffffff;
-  --preview-well: #e6e6e6;
+  --preview-well: var(--shop-surface);
+  --preview-column-bg: var(--shop-surface);
   color-scheme: dark;
   background-color: var(--shop-bg);
 }

@@ -78,7 +78,7 @@ describe("previewFrameStyle", () => {
     expect(previewFrameStyle({ width: 1600, height: 1000 }, "desktop")).toEqual({
       aspectRatio: "1600 / 1000",
       width: "min(100cqw, calc(100cqh * 1600 / 1000))",
-      height: "auto",
+      height: "min(100cqh, calc(100cqw * 1000 / 1600))",
       maxWidth: "100%",
       maxHeight: "100%",
     })

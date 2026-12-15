@@ -4,6 +4,10 @@ import { useEffect, useRef, useState } from "react"
 import Image, { getImageProps } from "next/image"
 import { TESLA_LAYOUT, teslaImageAspectRatio } from "../tokens"
 import { TeslaPreviewLightbox } from "./TeslaPreviewLightbox"
+import {
+  resolvePinnedPreviewImageClassName,
+  resolvePinnedPreviewWellBackground,
+} from "./resolvePinnedPreviewPresentation"
 
 export const PINNED_IMAGE_SIZES = "(max-width: 1024px) 100vw, 62vw"
 export const PINNED_IMAGE_QUALITY = 75
@@ -115,6 +119,8 @@ export const TeslaPinnedGallery = ({
   }, [preferredId, slides])
 
   const active = slides[index] ?? slides[0]
+  const previewImageClassName = resolvePinnedPreviewImageClassName()
+  const wellBackground = resolvePinnedPreviewWellBackground()
 
   useEffect(() => {
     const nextSrc = active?.src
@@ -168,14 +174,14 @@ export const TeslaPinnedGallery = ({
 
   return (
     <div
-      className="bg-white max-lg:dark:px-4 max-lg:dark:pt-4 lg:dark:px-4 lg:dark:pt-4"
+      className="w-full bg-[var(--preview-well)] max-lg:pt-[var(--tesla-pinned-top-inset,0px)]"
       data-pinned-src={shownSrc ?? ""}
       data-target-src={active?.src ?? ""}
     >
       <div
-        className="relative w-full overflow-hidden max-lg:h-[236px] lg:aspect-[390/236] dark:rounded-2xl"
+        className="relative w-full overflow-hidden bg-[var(--preview-well)] max-lg:h-[236px] lg:aspect-[390/236]"
         style={{
-          backgroundColor: "var(--preview-well)",
+          backgroundColor: wellBackground,
           ...(baseSrc ? {} : { aspectRatio: teslaImageAspectRatio }),
         }}
         onTouchStart={(event) => {
@@ -201,7 +207,7 @@ export const TeslaPinnedGallery = ({
             quality={PINNED_IMAGE_QUALITY}
             preload={baseSrc === prioritySrc}
             fetchPriority={baseSrc === prioritySrc ? "high" : "auto"}
-            className="pointer-events-none object-contain"
+            className={previewImageClassName}
           />
         ) : null}
         {fadeSrc ? (
@@ -213,7 +219,7 @@ export const TeslaPinnedGallery = ({
             quality={PINNED_IMAGE_QUALITY}
             preload={fadeSrc === prioritySrc}
             fetchPriority={fadeSrc === prioritySrc ? "high" : "low"}
-            className="pointer-events-none object-contain"
+            className={previewImageClassName}
             style={{
               opacity: fadeIn ? 1 : 0,
               transition: `opacity ${TESLA_LAYOUT.crossfadeMs}ms ease`,

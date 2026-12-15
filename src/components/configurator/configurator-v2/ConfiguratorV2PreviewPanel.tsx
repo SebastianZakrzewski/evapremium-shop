@@ -48,7 +48,10 @@ export const ConfiguratorV2PreviewPanel = ({
   const imageSize = useModelCardFrame ? MODEL_CARD_FRAME_SIZE : measuredSize
   const fittedStyle = previewFrameStyle(imageSize, "desktop")
   const showsWholePhoto =
-    useModelCardFrame || Boolean(frameImageSrc && frameImageSrc !== imageSrc)
+    usesMatPreviewCanvas ||
+    imageSrc.startsWith("/dywaniki/") ||
+    useModelCardFrame ||
+    Boolean(frameImageSrc && frameImageSrc !== imageSrc)
 
   const swipeHandlers = useHorizontalSwipe({
     enabled: canSwipeGallery,
