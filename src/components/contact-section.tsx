@@ -17,7 +17,11 @@ import {
   ArrowRight,
   CheckCircle
 } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/utils'
+import { contactFormSchema } from '@/features/contact/model/contactFormSchema'
+
+type ContactFieldName = 'firstName' | 'email' | 'subject' | 'message'
+type ContactFieldErrors = Partial<Record<ContactFieldName, string>>
 
 const contactInfo = [
   {
@@ -49,8 +53,12 @@ const contactInfo = [
   }
 ];
 
+type ContactFormState = 'idle' | 'submitting' | 'success'
+
 export default function ContactSection() {
-  const [formState, setFormState] = useState<'idle' | 'submitting' | 'success'>('idle');
+  const [formState, setFormState] = useState<ContactFormState>('idle');
+  const [submitError, setSubmitError] = useState<string | null>(null)
+  const [fieldErrors, setFieldErrors] = useState<ContactFieldErrors>({})
   const leadTrackedRef = useRef(false);
 
   useEffect(() => {
@@ -62,12 +70,71 @@ export default function ContactSection() {
     trackGaGenerateLead('contact_form');
   }, [formState]);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setFormState('submitting');
-    // Simulate API call
-    setTimeout(() => setFormState('success'), 1500);
-  };
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    setSubmitError(null)
+    setFieldErrors({})
+
+    const form = e.currentTarget
+    const payload = {
+      firstName: (form.elements.namedItem('firstName') as HTMLInputElement).value.trim(),
+      email: (form.elements.namedItem('email') as HTMLInputElement).value.trim(),
+      subject: (form.elements.namedItem('subject') as HTMLInputElement).value.trim(),
+      message: (form.elements.namedItem('message') as HTMLTextAreaElement).value.trim(),
+    }
+
+    const parsed = contactFormSchema.safeParse(payload)
+    if (!parsed.success) {
+      const nextErrors: ContactFieldErrors = {}
+      for (const [key, messages] of Object.entries(parsed.error.flatten().fieldErrors)) {
+        if (messages?.[0]) {
+          nextErrors[key as ContactFieldName] = messages[0]
+        }
+      }
+      setFieldErrors(nextErrors)
+      const firstError = Object.values(nextErrors)[0]
+      setSubmitError(firstError ?? 'Sprawdź poprawność pól formularza.')
+      return
+    }
+
+    setFormState('submitting')
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(parsed.data),
+      })
+
+      const result = (await response.json()) as {
+        success?: boolean
+        error?: string
+        details?: ContactFieldErrors
+      }
+
+      if (!response.ok || !result.success) {
+        if (result.details) {
+          const apiErrors: ContactFieldErrors = {}
+          for (const [key, messages] of Object.entries(result.details)) {
+            const msg = Array.isArray(messages) ? messages[0] : messages
+            if (msg) {
+              apiErrors[key as ContactFieldName] = msg
+            }
+          }
+          setFieldErrors(apiErrors)
+        }
+        setSubmitError(result.error ?? 'Nie udało się wysłać wiadomości.')
+        setFormState('idle')
+        return
+      }
+
+      setFormState('success')
+      form.reset()
+    } catch {
+      setSubmitError('Błąd połączenia. Sprawdź internet i spróbuj ponownie.')
+      setFormState('idle')
+    }
+  }
 
   return (
     <div className="bg-[#FFFFFF] pb-20 pt-10">
@@ -145,20 +212,44 @@ export default function ContactSection() {
                     <Label htmlFor="firstName" className="text-gray-400">Imię</Label>
                     <Input
                       id="firstName"
+                      name="firstName"
+                      autoComplete="given-name"
                       placeholder="Wpisz imię"
-                      className="bg-white border-neutral-300 text-neutral-950 placeholder:text-neutral-400 focus:border-red-500 focus:ring-red-500/20 h-12"
+                      className={cn(
+                        'bg-white border-neutral-300 text-neutral-950 placeholder:text-neutral-400 focus:border-red-500 focus:ring-red-500/20 h-12',
+                        fieldErrors.firstName && 'border-red-500',
+                      )}
+                      aria-invalid={!!fieldErrors.firstName}
+                      aria-describedby={fieldErrors.firstName ? 'firstName-error' : undefined}
                       required
                     />
+                    {fieldErrors.firstName ? (
+                      <p id="firstName-error" className="text-sm text-red-600" role="alert">
+                        {fieldErrors.firstName}
+                      </p>
+                    ) : null}
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="email" className="text-gray-400">Email</Label>
                     <Input
                       id="email"
+                      name="email"
                       type="email"
+                      autoComplete="email"
                       placeholder="twoj@email.com"
-                      className="bg-white border-neutral-300 text-neutral-950 placeholder:text-neutral-400 focus:border-red-500 focus:ring-red-500/20 h-12"
+                      className={cn(
+                        'bg-white border-neutral-300 text-neutral-950 placeholder:text-neutral-400 focus:border-red-500 focus:ring-red-500/20 h-12',
+                        fieldErrors.email && 'border-red-500',
+                      )}
+                      aria-invalid={!!fieldErrors.email}
+                      aria-describedby={fieldErrors.email ? 'email-error' : undefined}
                       required
                     />
+                    {fieldErrors.email ? (
+                      <p id="email-error" className="text-sm text-red-600" role="alert">
+                        {fieldErrors.email}
+                      </p>
+                    ) : null}
                   </div>
                 </div>
 
@@ -166,26 +257,63 @@ export default function ContactSection() {
                   <Label htmlFor="subject" className="text-gray-400">Temat</Label>
                   <Input
                     id="subject"
+                    name="subject"
                     placeholder="Czego dotyczy wiadomość?"
-                    className="bg-white border-neutral-300 text-neutral-950 placeholder:text-neutral-400 focus:border-red-500 focus:ring-red-500/20 h-12"
+                    className={cn(
+                      'bg-white border-neutral-300 text-neutral-950 placeholder:text-neutral-400 focus:border-red-500 focus:ring-red-500/20 h-12',
+                      fieldErrors.subject && 'border-red-500',
+                    )}
+                    aria-invalid={!!fieldErrors.subject}
+                    aria-describedby={fieldErrors.subject ? 'subject-error' : undefined}
+                    minLength={3}
                     required
                   />
+                  {fieldErrors.subject ? (
+                    <p id="subject-error" className="text-sm text-red-600" role="alert">
+                      {fieldErrors.subject}
+                    </p>
+                  ) : null}
                 </div>
 
                 <div className="space-y-2">
                   <Label htmlFor="message" className="text-gray-400">Wiadomość</Label>
                   <Textarea
                     id="message"
-                    placeholder="Treść wiadomości..."
+                    name="message"
+                    placeholder="Treść wiadomości (min. 10 znaków)..."
                     rows={6}
-                    className="bg-white border-neutral-300 text-neutral-950 placeholder:text-neutral-400 focus:border-red-500 focus:ring-red-500/20 resize-none"
+                    className={cn(
+                      'bg-white border-neutral-300 text-neutral-950 placeholder:text-neutral-400 focus:border-red-500 focus:ring-red-500/20 resize-none',
+                      fieldErrors.message && 'border-red-500',
+                    )}
+                    aria-invalid={!!fieldErrors.message}
+                    aria-describedby="message-hint message-error"
+                    minLength={10}
                     required
                   />
+                  <p id="message-hint" className="text-xs text-gray-400">
+                    Minimum 10 znaków
+                  </p>
+                  {fieldErrors.message ? (
+                    <p id="message-error" className="text-sm text-red-600" role="alert">
+                      {fieldErrors.message}
+                    </p>
+                  ) : null}
                 </div>
+
+                {submitError ? (
+                  <p
+                    className="text-sm text-red-600"
+                    role="alert"
+                    aria-live="polite"
+                  >
+                    {submitError}
+                  </p>
+                ) : null}
 
                 <Button 
                   type="submit" 
-                  disabled={formState !== 'idle'}
+                  disabled={formState === 'submitting' || formState === 'success'}
                   className={cn(
                     "w-full h-14 text-base font-bold transition-all duration-300",
                     formState === 'success' 
