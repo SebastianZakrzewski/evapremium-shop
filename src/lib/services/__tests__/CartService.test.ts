@@ -147,6 +147,40 @@ describe('CartService', () => {
     expect(cartService.clearCart()).toEqual(emptyCart())
   })
 
+  it('derives mat productImage from configuration when omitted', async () => {
+    const cart = await cartService.addToCart(emptyCart(), {
+      productType: 'mat',
+      productId: 'mat-uuid',
+      quantity: 1,
+      unitPrice: 349,
+      configuration: {
+        carDetails: {
+          brand: 'BMW',
+          model: 'Seria 3',
+          year: '2020',
+          bodyType: 'sedan',
+          bodyTypeKey: 'sedan',
+          recordKey: 'bmw-seria-3',
+        },
+        pricing: {
+          pricingCategoryKey: 'passenger_car',
+          basePrice: 300,
+          priceAfterDiscount: 300,
+          totalPrice: 349,
+        },
+        setType: '3d-with-rims',
+        setVariant: 'full',
+        cellType: 'diamonds',
+        materialColor: 'black',
+        edgeColor: 'black',
+      },
+    })
+
+    expect(cart.items[0].productImage).toBe(
+      '/dywaniki/3d/diamonds/black/5os-3d-diamonds-black-black.webp',
+    )
+  })
+
   it('drops shipping once the subtotal reaches 637 zł', async () => {
     getAccessoryById.mockResolvedValue({
       id: 'acc-1',

@@ -17,6 +17,7 @@ import {
   isPodpietkaMounting,
 } from '@/features/car-configurator/domain/podpietkaMounting';
 import type { AccessoryCartConfiguration } from '@/lib/types/cart-new';
+import { getCartProductPlateClassName } from '@/lib/services/resolveMatCartProductImage';
 
 function getPolishCellType(cellType: string): string {
   const translations: Record<string, string> = {
@@ -90,7 +91,7 @@ function ProductPlate({ src, alt }: { src?: string | null; alt: string }) {
   const [failed, setFailed] = useState(false)
 
   return (
-    <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-100">
+    <div className={getCartProductPlateClassName(src)}>
       {src && !failed ? (
         <Image
           src={src}

@@ -2,11 +2,15 @@ import { AccessoryService } from './AccessoryService';
 import { MatService } from './MatService';
 import { PricingService } from './PricingService';
 import { CartItem, Cart, AddToCartDTO, UpdateCartItemDTO } from '../types/cart-new';
-import { MatConfigurationSchema } from '@/features/vehicle-catalog/model/matConfiguration';
+import {
+  MatConfigurationSchema,
+  type MatConfiguration,
+} from '@/features/vehicle-catalog/model/matConfiguration';
 import {
   getPodpietkaTotalPrice,
   isPodpietkaMounting,
 } from '@/features/car-configurator/domain/podpietkaMounting';
+import { resolveMatCartProductImage } from './resolveMatCartProductImage';
 
 export class CartService {
   private accessoryService: AccessoryService;
@@ -33,10 +37,16 @@ export class CartService {
     );
     
     if (existingIndex >= 0) {
-      // Zwiększ ilość
-      cart.items[existingIndex].quantity += item.quantity;
-      cart.items[existingIndex].subtotal = 
-        cart.items[existingIndex].quantity * cart.items[existingIndex].unitPrice;
+      const existing = cart.items[existingIndex]
+      existing.quantity += item.quantity
+      existing.subtotal = existing.quantity * existing.unitPrice
+      const enrichedImage = this.resolveMatProductImageForItem(
+        existing,
+        item.productImage,
+      )
+      if (enrichedImage) {
+        existing.productImage = enrichedImage
+      }
     } else {
       // Dodaj nowy item
       const cartItem = await this.createCartItem(item);
@@ -101,6 +111,14 @@ export class CartService {
    * Przelicz koszyk
    */
   private async recalculateCart(cart: Cart): Promise<Cart> {
+    cart.items = cart.items.map((item) => {
+      const productImage = this.resolveMatProductImageForItem(item)
+      if (!productImage || productImage === item.productImage) {
+        return item
+      }
+      return { ...item, productImage }
+    })
+
     cart.subtotal = cart.items.reduce((sum, item) => sum + item.subtotal, 0);
     
     cart.shippingCost = cart.subtotal >= CartService.FREE_SHIPPING_THRESHOLD ? 0 : CartService.SHIPPING_COST;
@@ -176,7 +194,11 @@ export class CartService {
       
       productName = item.productName || accessory.name;
       productSku = item.productSku || accessory.sku;
-      productImage = item.productImage || accessory.imageSrc || '';
+      productImage =
+        item.productImage ||
+        accessory.images?.[0] ||
+        accessory.imageSrc ||
+        '';
       const mounting =
         item.configuration &&
         'mounting' in item.configuration &&
@@ -192,7 +214,10 @@ export class CartService {
 
       productName = item.productName || `Dywaniki ${config.carDetails.brand} ${config.carDetails.model}`;
       productSku = item.productSku || `MAT-${config.carDetails.brand.toUpperCase()}-${config.carDetails.model.toUpperCase()}`;
-      productImage = item.productImage || '';
+      productImage =
+        item.productImage ||
+        resolveMatCartProductImage(config as MatConfiguration) ||
+        '';
       unitPrice = item.unitPrice || config.pricing?.totalPrice || 0;
       if (unitPrice <= 0) {
         throw new Error('Nie udało się ustalić ceny dywaników')
@@ -211,6 +236,32 @@ export class CartService {
       productImage,
       configuration: item.configuration
     };
+  }
+
+  private resolveMatProductImageForItem(
+    item: CartItem,
+    preferredImage?: string,
+  ): string | undefined {
+    if (item.productType !== 'mat') {
+      return preferredImage?.trim() || item.productImage?.trim() || undefined
+    }
+
+    const trimmedPreferred = preferredImage?.trim()
+    if (trimmedPreferred) {
+      return trimmedPreferred
+    }
+
+    const existing = item.productImage?.trim()
+    if (existing) {
+      return existing
+    }
+
+    const parsed = MatConfigurationSchema.safeParse(item.configuration)
+    if (!parsed.success) {
+      return undefined
+    }
+
+    return resolveMatCartProductImage(parsed.data) || undefined
   }
 
   /**

@@ -3,6 +3,7 @@ import { CartV2 as Cart, CartItemV2 as CartItem, AddToCartDTO } from '@/lib/type
 import { CartService } from '@/lib/services/CartService';
 import { debugLog } from '@/lib/config/features';
 import { useTracking, createAddToCartData } from '@/lib/tracking';
+import { enrichCartItemProductImage } from '@/lib/services/resolveMatCartProductImage';
 
 const CART_STORAGE_KEY = 'cart-v2';
 
@@ -27,8 +28,12 @@ function validateCartData(cartData: any): Cart {
     return emptyCart;
   }
 
+  const items = Array.isArray(cartData.items)
+    ? cartData.items.map((item: CartItem) => enrichCartItemProductImage(item))
+    : []
+
   return {
-    items: Array.isArray(cartData.items) ? cartData.items : [],
+    items,
     subtotal: typeof cartData.subtotal === 'number' && !isNaN(cartData.subtotal) ? cartData.subtotal : 0,
     shippingCost: typeof cartData.shippingCost === 'number' && !isNaN(cartData.shippingCost) ? cartData.shippingCost : 0,
     tax: typeof cartData.tax === 'number' && !isNaN(cartData.tax) ? cartData.tax : 0,

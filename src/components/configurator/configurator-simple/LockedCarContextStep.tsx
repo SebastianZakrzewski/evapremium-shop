@@ -2,15 +2,8 @@
 
 import { useEffect, useMemo, useRef } from "react"
 import { buildVehicleDisplayLabels, formatBrandDisplayName } from "@/shared/vehicle/displayLabels"
-import Image from "next/image"
 import { Button } from "@/components/ui/button"
-import { Car } from "lucide-react"
 import { DarkSelect } from "@/components/configurator/configurator-v2/ui/DarkSelect"
-import { resolveConfiguratorBrandImage } from "@/features/car-configurator/utils/resolveConfiguratorBrandImage"
-import {
-  shouldServeBrandImageUnoptimized,
-} from "@/shared/brands"
-import { useMatModelPreviews } from "@/features/mat-model-previews"
 import type { ConfiguratorState } from "@/features/car-configurator/utils/configuratorState"
 import type { ProductEntryLock } from "@/features/car-configurator/utils/productEntryContext"
 import {
@@ -149,39 +142,6 @@ export const LockedCarContextStep = ({
       onUpdateRef.current({ model: modelResolution.displayName })
     }
   }, [modelResolution, config.modelFamilyKey, config.model])
-
-  const brandLogo = useMemo(
-    () =>
-      resolveConfiguratorBrandImage({
-        brand: config.brand,
-        brandKey: config.brandKey || brandKey,
-        brandParam: productEntry.brandParam,
-      }),
-    [brandKey, config.brand, config.brandKey, productEntry.brandParam],
-  )
-
-  const { previews: modelPreviews } = useMatModelPreviews({
-    recordKey: config.recordKey || undefined,
-    brandKey: queryBrandKey || undefined,
-    modelKey: config.modelKey || config.model || undefined,
-    bodyTypeKey: config.bodyTypeKey || config.bodyType || undefined,
-    enabled: Boolean(
-      config.recordKey || config.modelKey || (queryBrandKey && config.model),
-    ),
-  })
-
-  const modelPreviewImage = useMemo(() => {
-    const entryPreview = productEntry.previewImageParam?.trim() || null
-    if (entryPreview) return entryPreview
-
-    if (modelPreviews.length === 0) return null
-    const primary =
-      modelPreviews.find((preview) => preview.is_primary) ?? modelPreviews[0]
-    return primary?.image_url ?? null
-  }, [modelPreviews, productEntry.previewImageParam])
-
-  const brandThumbnailSrc = modelPreviewImage || brandLogo
-  const usesModelPreviewPhoto = Boolean(modelPreviewImage)
 
   const generations = useMemo(() => {
     const items = templates.map((template) => ({
@@ -491,98 +451,92 @@ export const LockedCarContextStep = ({
     return null
   })()
 
-  return (
-    <div>
-      <div
-        className={
-          light
-            ? "space-y-2 rounded-2xl border border-neutral-300 bg-[#FFFFFF] p-3"
-            : "space-y-2 rounded-2xl bg-[#1c1c1e] p-3"
-        }
-      >
-        <p
-          className={`text-[13px] leading-snug ${
-            light ? "text-neutral-600" : "text-gray-400"
-          }`}
-        >
-          Konfigurujesz dywaniki dla wybranego modelu. Uzupełnij rok produkcji i typ
-          nadwozia, aby dopasować szablon.
-        </p>
-        <div className="flex items-start gap-3">
-          <div className="relative w-12 h-12 bg-black/40 rounded-xl overflow-hidden flex-shrink-0">
-            {brandThumbnailSrc ? (
-              <Image
-                src={brandThumbnailSrc}
-                alt={
-                  usesModelPreviewPhoto
-                    ? `Podgląd dywaników ${formatBrandDisplayName(config.brand)} ${config.model}`
-                    : formatBrandDisplayName(config.brand)
-                }
-                fill
-                className={
-                  usesModelPreviewPhoto
-                    ? "object-cover"
-                    : "object-contain p-1.5"
-                }
-                sizes="48px"
-                unoptimized={
-                  usesModelPreviewPhoto ||
-                  shouldServeBrandImageUnoptimized(brandThumbnailSrc)
-                }
-              />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center text-red-400">
-                <Car className="w-5 h-5" aria-hidden />
-              </div>
-            )}
-          </div>
-          <div className="flex-1 min-w-0">
-            <p className="text-xs text-gray-500 uppercase tracking-wider mb-0.5">
-              Marka
-            </p>
-            <p className={light ? "font-semibold text-neutral-950" : "text-white font-semibold"}>
-              {formatBrandDisplayName(config.brand)}
-            </p>
-          </div>
-        </div>
+  const fieldLabelClass = `mb-2 block text-[13px] font-medium ${
+    light ? "text-neutral-700" : "text-white/55"
+  }`
+  const heroPanelClass = light
+    ? "rounded-lg border border-neutral-200 bg-neutral-50 p-4"
+    : "rounded-lg border border-white/10 bg-white/[0.04] p-4"
+  const modelTitle = vehicleDisplay.modelDisplay || config.model
+  const yearHighlight =
+    config.year ||
+    vehicleDisplay.yearRangeDisplay ||
+    null
 
-        <DetailRow
-          label="Model"
-          value={vehicleDisplay.modelDisplay || config.model}
-          light={light}
-        />
-        {vehicleDisplay.generationNumberDisplay && (
-          <DetailRow
-            label="Generacja"
-            value={vehicleDisplay.generationNumberDisplay}
-            light={light}
-          />
-        )}
-        {!config.year && vehicleDisplay.yearRangeDisplay && (
-          <DetailRow
-            label="Roczniki"
-            value={vehicleDisplay.yearRangeDisplay}
-            light={light}
-          />
-        )}
-        {config.bodyTypeKey && !needsManualBodyType && (
+  return (
+    <div className="space-y-5">
+      <div className={heroPanelClass}>
+        <div className="min-w-0">
+          <p
+            className={`text-[11px] font-medium uppercase tracking-wider ${
+              light ? "text-neutral-500" : "text-white/40"
+            }`}
+          >
+            {formatBrandDisplayName(config.brand)}
+          </p>
+          <p
+            className={`mt-0.5 text-[17px] font-semibold leading-snug tracking-tight ${
+              light ? "text-neutral-950" : "text-white"
+            }`}
+          >
+            {modelTitle}
+          </p>
+          {vehicleDisplay.generationNumberDisplay &&
+            !modelTitle
+              .toLowerCase()
+              .includes(vehicleDisplay.generationNumberDisplay.toLowerCase()) && (
+              <p
+                className={`mt-1 text-sm ${
+                  light ? "text-neutral-600" : "text-white/55"
+                }`}
+              >
+                {vehicleDisplay.generationNumberDisplay}
+              </p>
+            )}
+          {yearHighlight ? (
+            <div className="mt-3">
+              <p
+                className={`mb-1 text-[11px] font-medium uppercase tracking-wider ${
+                  light ? "text-neutral-500" : "text-white/40"
+                }`}
+              >
+                {config.year ? "Rok produkcji" : "Dostępne roczniki"}
+              </p>
+              <p
+                className={`text-[15px] font-semibold tabular-nums leading-tight ${
+                  light ? "text-neutral-950" : "text-white"
+                }`}
+                aria-live="polite"
+              >
+                {config.year ? config.year : vehicleDisplay.yearRangeDisplay}
+              </p>
+            </div>
+          ) : null}
+        </div>
+        <p className={`mt-3 border-t pt-3 text-[13px] leading-snug ${
+          light ? "border-neutral-200 text-neutral-600" : "border-white/10 text-gray-400"
+        }`}>
+          Uzupełnij rok produkcji i typ nadwozia, aby dopasować szablon dywaników.
+        </p>
+        {config.bodyTypeKey && !needsManualBodyType ? (
           <DetailRow
             label="Typ nadwozia"
             value={vehicleDisplay.bodyTypeDisplay || config.bodyType}
             light={light}
+            className="mt-2 border-t pt-2"
           />
-        )}
+        ) : null}
+      </div>
 
       {isLoading && (
-        <p className="text-xs text-gray-400 text-center">Ładowanie katalogu pojazdów…</p>
+        <p className={`text-center text-sm ${light ? "text-neutral-600" : "text-gray-400"}`}>
+          Ładowanie katalogu pojazdów…
+        </p>
       )}
 
       {showYearSelect && (
-        <div id="locked-car-year" className="scroll-mt-4">
-          <label
-            htmlFor="locked-car-year-select"
-            className={`mb-2 block text-[13px] font-medium ${light ? "text-neutral-700" : "text-white/55"}`}
-          >
+        <div id="locked-car-year" className="block scroll-mt-4">
+          <label htmlFor="locked-car-year-select" className={fieldLabelClass}>
             Rok produkcji *
           </label>
           <DarkSelect
@@ -601,11 +555,8 @@ export const LockedCarContextStep = ({
       )}
 
       {config.year && (
-        <div id="locked-car-gearbox" className="scroll-mt-4">
-          <label
-            htmlFor="locked-car-gearbox-select"
-            className={`mb-2 block text-[13px] font-medium ${light ? "text-neutral-700" : "text-white/55"}`}
-          >
+        <div id="locked-car-gearbox" className="block scroll-mt-4">
+          <label htmlFor="locked-car-gearbox-select" className={fieldLabelClass}>
             Skrzynia biegów *
           </label>
           <DarkSelect
@@ -626,11 +577,8 @@ export const LockedCarContextStep = ({
       )}
 
       {needsManualBodyType && (
-        <div id="locked-car-body-type" className="scroll-mt-4">
-          <label
-            htmlFor="locked-car-body-type-select"
-            className={`mb-2 block text-[13px] font-medium ${light ? "text-neutral-700" : "text-white/55"}`}
-          >
+        <div id="locked-car-body-type" className="block scroll-mt-4">
+          <label htmlFor="locked-car-body-type-select" className={fieldLabelClass}>
             Typ nadwozia *
           </label>
           <DarkSelect
@@ -651,19 +599,25 @@ export const LockedCarContextStep = ({
           />
         </div>
       )}
-      </div>
 
       {(hintMessage || !hideNextButton) && (
-        <div className="flex flex-col items-end gap-2 pt-2">
+        <div className="flex flex-col items-stretch gap-2 sm:items-end">
           {hintMessage && (
-            <p className="text-xs text-gray-400 text-right">{hintMessage}</p>
+            <p
+              className={`text-[13px] sm:text-right ${
+                light ? "text-neutral-600" : "text-gray-400"
+              }`}
+              role="status"
+            >
+              {hintMessage}
+            </p>
           )}
           {!hideNextButton && (
             <Button
               type="button"
               onClick={onNext}
               disabled={!isStepComplete || isLoading}
-              className="w-full sm:w-auto px-6 py-3 min-h-[44px] bg-red-600 hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed text-sm font-medium"
+              className="w-full bg-red-600 px-6 py-3 text-sm font-medium hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto min-h-[44px]"
             >
               Dalej
             </Button>
@@ -678,15 +632,17 @@ const DetailRow = ({
   label,
   value,
   light = false,
+  className = "",
 }: {
   label: string
   value: string
   light?: boolean
+  className?: string
 }) => (
   <div
     className={`flex items-center justify-between gap-3 border-t py-2 first:border-t-0 first:pt-0 ${
       light ? "border-neutral-200" : "border-white/10"
-    }`}
+    } ${className}`}
   >
     <span className={light ? "text-xs text-neutral-500" : "text-xs text-white/45"}>{label}</span>
     <span className={light ? "text-right text-sm font-medium text-neutral-950" : "text-right text-sm font-medium text-white"}>
